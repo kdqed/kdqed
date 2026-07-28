@@ -12,7 +12,7 @@ I write SEO/GEO focused technical articles for dev-focused SaaS/AI companies on 
 
 - Identifying keywords with high volume, low competition and suitable intent for your business
 - Using AI to analyze current SERP and finding semantic gaps, and produce an outline accordingly
-- Hand-writing the content based on outline
+- Hand-writing the content based on outline: if you think this part can be done by AI, read: [LLMs Are Surprisingly Bad Blog Authors](https://wakamoleguy.com/p/llms-are-surprisingly-bad-blog-authors)
 - Review & Revisions
 
 ## Featured Technical Articles
