@@ -56,6 +56,7 @@ Developer-focused troubleshooting guides for system administrators and backend e
 
 ### Blogs For OutboundGateway
 
+- [Self-Host n8n with Docker: Complete Guide + Static IP for 403 Errors](https://outboundgateway.com/blogs/self-host-n8n-docker-static-ip/)
 - [Static IP vs Dynamic IP: What's the Difference?](https://outboundgateway.com/blogs/static-vs-dynamic-ip/)
 - [What is IP whitelisting?](https://outboundgateway.com/blogs/what-is-ip-whitelisting/)
 - [Lambda static IP without a NAT Gateway](https://outboundgateway.com/blogs/lambda-static-ip-without-nat-gateway/)
