@@ -195,6 +195,8 @@
       
       .content {
         width: 100%;
+        display: flex;
+        flex-direction: column;
       }
       
       .content a {
@@ -247,15 +249,16 @@
         margin-bottom: 0;
       }
       
-      .content .highlight {
+      .content pre {
+        display: block;
         width: 100%;
-        max-width: calc(100vw - 3rem);
+        max-width: 100%;
         overflow-x: auto;
       }
             
       .content pre {
         display: block;
-        max-width: 100%;
+        width: 100%;
         padding: 1rem;
         background: var(--bg2);
         margin-bottom: 1rem;
@@ -379,7 +382,7 @@
 				</section>
 				<section class="content">
 				  {{content}}
-          {% if page.url != '/' %}
+          {% if page.is_post %}
             <h2>Let's Talk!</h2>
             <p>
               What do you think about this blog? 
