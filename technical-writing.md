@@ -5,7 +5,9 @@ title: Tech Writing for SEO / GEO - Karthik Devan
 
 # Tech Writing for SEO / GEO - Karthik Devan
 
-I write SEO/GEO focused technical articles for dev-focused SaaS/AI companies on a per-piece or retainer basis. With 10+ years of software engineering experience and 4+ years of blogging experience, I can produce fluff-free content with working code samples, optimized for traditional search engines as well as generative AI engines. Currently available for hire, mail me at [krtdvn@gmail.com](mailto:krtdvn@gmail.com)
+I write SEO/GEO focused technical articles for dev-focused SaaS/AI companies on a per-piece or retainer basis. With 10+ years of software engineering experience and 4+ years of blogging experience, I can produce fluff-free content with working code samples, optimized for traditional search engines as well as generative AI engines.
+
+Looking for technical content that developers trust and AI search engines cite? Let’s talk: [krtdvn@gmail.com](mailto:krtdvn@gmail.com)
 
 
 ## My Approach
