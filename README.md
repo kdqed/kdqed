@@ -10,7 +10,7 @@ Open to remote work (preferably asynchronous) work on contract basis. As a full 
 
 ## Experience
 
-- Full Stack Engineer (Self-Employed) (2015 - Current): Can handle going from idea to product/MVP. Love to be forward deployed.
+- Full Stack Engineer (Self-Employed) (2015 - Current): Can handle going from idea to product/MVP. Love to be forward deployed or working with growth teams. Hate [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/).
 - Technical Writing (Self-Employed) (2022 - Current): I write coding related guides, blogs and tutorials, aimed at technical audiences.
 - Data Analyst (2021 - Current): Solved problems and derived insights using data in client organizations, for blogs, and have worked with published analyses of open data.
 
