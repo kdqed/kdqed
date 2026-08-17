@@ -26,7 +26,7 @@ Open to remote work (preferably asynchronous) work on contract basis. As a full 
 
 ## Current Projects
 
-### [Spyglot](https://spyglot.kdqed.com)
+### [Kaliri](https://kaliri.app)
 
 A language learning app highly optimized for quick and efficient learning
 
