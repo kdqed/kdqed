@@ -20,14 +20,26 @@
 	  <meta property="og:description" content="{{page.description}}">
 
 	  <meta property="og:image" content="{{site.base_url}}/assets/covers/{{page.cover_image}}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Geist+Pixel&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
     
     <style>
+      @font-face {
+        font-family: "Martian Grotesk";
+        font-display: swap;
+        src: url("/assets/brand/MartianGrotesk.ttf") format("woff2-variations");
+        font-weight: 100 1000;
+        font-stretch: 75% 200%;
+      }
+
+      @font-face {
+        font-family: "Martian Mono";
+        font-display: swap;
+        src: url("/assets/brand/MartianMono.ttf") format("woff2-variations");
+        font-weight: 100 1000;
+        font-stretch: 75% 200%;
+      }
       
       :root {
-        --base-size: clamp(20px, 1.6vw, 32px);
+        --base-size: clamp(15px, 1.2vw, 32px);
         font-size: var(--base-size);
         
         --bg1: #f2f4f8;
@@ -41,7 +53,7 @@
       @media (prefers-color-scheme: dark) {
         :root {  
           --bg1: #222428;
-          --bg1t: #222428f0;
+          --bg1t: #222428e0;
           --bg2: #33363c;
           --fg1: #b0b8bc;
           --t1: #7c74c8;
@@ -52,9 +64,9 @@
       * {
         padding: 0;
         margin: 0;
-        font-family: "Outfit", sans-serif;
+        font-family: "Martian Grotesk", sans-serif;
         color: var(--fg1);
-        line-height: 4ch;
+        line-height: 3.2ch;
         font-variant-emoji: text;
         box-sizing: border-box;
       }
@@ -85,7 +97,7 @@
         height: 100%;
         z-index: -19;
         background: linear-gradient(to bottom, var(--bg1) 10%, var(--bg1t) 100%);
-        backdrop-filter: blur(4px);
+        backdrop-filter: blur(2px);
       }
       
       header {
@@ -112,7 +124,6 @@
         gap: 0.25rem;
         text-decoration: none;
         text-transform: uppercase;
-        font-family: "Geist Pixel";
         cursor: pointer;
         font-size: 0.8rem;
         font-weight: 700;
@@ -126,7 +137,7 @@
         flex-direction: column;
         justify-items: center;
         width: 100%;
-        padding-top: 10ch;
+        padding-top: 5vh;
         background: none;
       }
       
@@ -144,16 +155,15 @@
       }
       
       h1 {
-        font-family: "Geist Pixel";
         font-size: 1.5rem;
         letter-spacing: 0.05rem;
+        margin-bottom: 1rem;
       }
       
       h2 {
         color: var(--t1);
         margin: 1.5rem 0 0.5rem 0;
         font-size: 1.3rem;
-        font-family: "Geist Pixel";
         letter-spacing: 0.05rem;
       }
       
@@ -246,7 +256,7 @@
         color: var(--bg1);
         padding: 0 1ch;
         border: 0.1rem solid var(--bg1);
-        font-family: "Fira Code", monospace;
+        font-family: "Martian Mono", monospace;
       }
       
       .content>table td {
@@ -254,7 +264,7 @@
         white-space: wrap;
         padding: 0 1ch;
         border: 0.1rem solid var(--bg1);
-        font-family: "Fira Code", monospace;
+        font-family: "Martian Mono", monospace;
       }
       
       blockquote {
@@ -285,8 +295,8 @@
       
       code, code * {
         background: var(--bg2);
-        font-family: "Fira Code", monospace;
-        font-size: 0.9rem;
+        font-family: "Martian Mono", monospace;
+        font-size: 0.7rem;
       }
       
       .home-hero {
