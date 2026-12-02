@@ -19,7 +19,7 @@ Open to remote work (preferably asynchronous) work on contract basis. As a full 
 - AI: Calling AI APIs, building RAG pipelines, working with vector embeddings
 - Backend: Python (Django, Flask), Elixir (Phoenix), NodeJS (Express, Fastify), PHP, Go (Limited)
 - Frontend: HTML, CSS, Vanilla JS (highly preferred), HTMX, VueJS, Angular, Avoiding JS as much as possible
-- Databases: PostgreSQL, Docker, MySQL
+- Databases: PostgreSQL, MongoDB, SQLite, MySQL
 - Devops: AWS, GCP, DigitalOcean, Azure, Linode, Linux, NGINX, Occasional Docker
 - Data Analysis and Visualization: SQL, Pandas, Numpy, Scipy, Sklearn, Plotly, D3, Matplotlib, Seaborn
 - Apps: PWAs, Native apps with Flutter
