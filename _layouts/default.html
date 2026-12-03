@@ -22,7 +22,7 @@
 	  <meta property="og:image" content="{{site.base_url}}/assets/covers/{{page.cover_image}}">
     
     <style>
-      @font-face {
+      /*@font-face {
         font-family: "Martian Grotesk";
         font-display: swap;
         src: url("/assets/brand/MartianGrotesk.ttf") format("woff2-variations");
@@ -36,37 +36,45 @@
         src: url("/assets/brand/MartianMono.ttf") format("woff2-variations");
         font-weight: 100 1000;
         font-stretch: 75% 200%;
+      }*/
+
+      @font-face {
+        font-family: "Open Mono";
+        font-display: swap;
+        src: url("/assets/brand/OpenMono-Regular.ttf");
+        font-weight: 100 1000;
+        font-stretch: 75% 200%;
       }
       
       :root {
-        --base-size: clamp(15px, 1.2vw, 32px);
+        --base-size: clamp(16px, 1.5vw, 32px);
         font-size: var(--base-size);
         
         --bg1: #f2f4f8;
-        --bg1t: #f2f4f8e0;
+        --bg1t: #f2f4f8f8;
         --bg2: #e2e4e8;
         --fg1: #40484c;
-        --t1: #4c4488;
-        --t2: #3f9365;
+        --t1: #00a0c0;
+        --t2: #007890;
       }
       
       @media (prefers-color-scheme: dark) {
         :root {  
           --bg1: #222428;
-          --bg1t: #222428e0;
+          --bg1t: #222428f8;
           --bg2: #33363c;
           --fg1: #b0b8bc;
-          --t1: #7c74c8;
-          --t2: #6fe395;
+          --t1: #007890;
+          --t2: #00a0c0;
         }
       }
       
       * {
         padding: 0;
         margin: 0;
-        font-family: "Martian Grotesk", sans-serif;
+        font-family: "Open Mono", sans-serif;
         color: var(--fg1);
-        line-height: 3.2ch;
+        line-height: 250%;
         font-variant-emoji: text;
         box-sizing: border-box;
       }
@@ -96,13 +104,13 @@
         width: 100%;
         height: 100%;
         z-index: -19;
-        background: linear-gradient(to bottom, var(--bg1) 10%, var(--bg1t) 100%);
+        background: linear-gradient(to bottom, var(--bg1) 20%, var(--bg1t) 100%);
       }
       
       header {
         padding: 1rem;
         display: grid;
-        grid-template-columns: 1fr auto auto;
+        grid-template-columns: 1fr auto;
         text-align: left;
         height: auto;
         align-items: center;
@@ -110,6 +118,11 @@
         color: var(--t2);
         gap: 1rem;
         backdrop-filter: blur(4px);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
       }
       
       header svg {
@@ -126,7 +139,6 @@
         cursor: pointer;
         font-size: 0.8rem;
         font-weight: 700;
-        margin-right: 0.5rem;
       }
       
       main {
@@ -199,9 +211,9 @@
       }
       
       img.dp {
-        width: 2ch;
-        height: 2ch;
-        vertical-align: -0.4ch;
+        width: 2rem;
+        height: 2rem;
+        vertical-align: -0.6rem;
         margin-right: 0.25rem;
         border-radius: 2rem;
         border: 0.1rem solid var(--bg1t);
@@ -257,7 +269,7 @@
         color: var(--bg1);
         padding: 0 1ch;
         border: 0.1rem solid var(--bg1);
-        font-family: "Martian Mono", monospace;
+        font-family: "Open Mono", monospace;
       }
       
       .content>table td {
@@ -265,7 +277,7 @@
         white-space: wrap;
         padding: 0 1ch;
         border: 0.1rem solid var(--bg1);
-        font-family: "Martian Mono", monospace;
+        font-family: "Open Mono", monospace;
       }
       
       blockquote {
@@ -296,16 +308,17 @@
       
       code, code * {
         background: var(--bg2);
-        font-family: "Martian Mono", monospace;
-        font-size: 0.7rem;
+        font-family: "Open Mono", monospace;
+        font-size: 0.9rem;
       }
       
       .home-hero {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 0 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
         width: 100%;
         align-items: center;
+        margin: 4rem 0 2rem 0;
       }
       
       .home-hero img.dp {
@@ -313,6 +326,7 @@
         width: 6rem;
         height: 6rem;
         border-radius: 10rem;
+        border: 0.2rem solid var(--fg1);
       }
       
       .home-hero h1 {
@@ -388,11 +402,11 @@
   <g
      id="layer1">
     <path
-       style="fill:none;stroke:currentColor;stroke-width:2.85208;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
        d="m 16.933333,10.583334 v 12.699998 l -10.9985226,-6.35 V 4.2333335 L 27.931854,16.933332 v 6.35 l -5.49926,-3.175 -16.4977836,9.525001 V 16.933332 Z"
        id="path6" />
     <circle
-       style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:2.85208;stroke-linecap:butt;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+       style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
        id="path9"
        cx="13.074368"
        cy="16.933332"
@@ -401,8 +415,7 @@
 </svg>
 
       </a>
-      <a href="mailto:krtdvn@gmail.com">Email</a>
-      <a href="/feed.xml">Feed</a>
+      <a href="mailto:krtdvn@gmail.com">Let's Talk</a>
     </header>
     <main>
       <section class="hero">
@@ -412,7 +425,7 @@
           <h1>Karthik Devan (@kdqed)</h1>
       		<p>
 						<a onclick="showSpPopup()">
-							<em><u>Full Stack Person</u> <emo-ji>🧐</emo-ji></em>
+							<em><u>Full Stack Person</u></em>
 						</a>
 					</p>
         </hgroup>
@@ -450,11 +463,11 @@
       <div>© 2026 Karthik Devan</div>
       <br>
       <div>
-        <span>Find Me On:</span>
-        <a href="https://github.com/kdqed">github</a>
-        <a href="https://instagram.com/kdqed">instagram</a>
-        <a href="https://x.com/kdqed">x</a>
-        <a href="https://linkedin.com/in/kdqed">linkedin</a>
+        <a href="https://github.com/kdqed">GitHub</a>
+        <a href="https://instagram.com/kdqed">Instagram</a>
+        <a href="https://x.com/kdqed">X</a>
+        <a href="https://linkedin.com/in/kdqed">LinkedIn</a>
+        <a href="/feed.xml">Feed</a>
       </div>
     </footer>
 

@@ -34,7 +34,7 @@ defaults:
       path: ""
     values:
       layout: "default"
-      cover_image: "default.jpg"
+      cover_image: "default.png"
       description: "kdqed / Karthik Devan"
   - 
     scope:
