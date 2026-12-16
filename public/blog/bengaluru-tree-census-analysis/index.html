@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    
+    
+    <title>Meet The Trees of Bengaluru: Updated Tree Census Analysis</title>
+    <meta property="og:title" content="Meet The Trees of Bengaluru: Updated Tree Census Analysis | Karthik Devan (kdqed)">
+    <meta name="twitter:title" content="Meet The Trees of Bengaluru: Updated Tree Census Analysis | Karthik Devan (kdqed)">
+    
+
+    
+    <meta name="description" content="With Corporation-Wise Deep Dive">
+    <meta property="og:description" content="With Corporation-Wise Deep Dive">
+    <meta name="twitter:description" content="With Corporation-Wise Deep Dive">
+    
+    
+    
+    <link rel="canonical" href="https://kdqed.com/blog/bengaluru-tree-census-analysis/">
+    <meta property="og:url" content="https://kdqed.com/blog/bengaluru-tree-census-analysis/">
+      
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#222428">
+
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Karthik Devan (@kdqed) - Solo Agency">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    
+    <meta property="og:image" content="https://kdqed.com/assets/covers/bbmp-tree-census.webp">
+    <meta property="twitter:image" content="https://kdqed.com/assets/covers/bbmp-tree-census.webp">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+      
+    <style>
+      /* 1. Layout */
+      @font-face {
+        font-family: "Open Mono";
+        font-display: swap;
+        src: url("/assets/brand/OpenMono-Regular.ttf");
+        font-weight: 100 1000;
+        font-stretch: 75% 200%;
+      }
+      
+      :root {
+        --base-size: clamp(16px, 1.5vw, 32px);
+        font-size: var(--base-size);
+        
+        --bg1: #f2f4f8;
+        --bg1t: #f2f4f8f8;
+        --bg1t2: #f2f4f880;
+        --bg2: #e2e4e8;
+        --fg1: #40484c;
+        --fg2: #2b3033;
+        --t1: #00a0c0;
+        --t2: #007890;
+
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        :root {  
+          --bg1: #222428;
+          --bg1t: #222428f8;
+          --bg1t2: #222428a0;
+          --bg2: #33363c;
+          --fg1: #929da2;
+          --fg2: #d9dddf;
+          --t1: #007890;
+          --t2: #00a0c0;
+        }
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        font-family: "Open Mono", sans-serif;
+        line-height: 250%;
+        letter-spacing: 0.02rem;
+        font-variant-emoji: text;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-size: var(--base-size);
+        background: var(--bg1);
+        color: var(--fg1);
+      }
+
+      header {
+        padding: 1rem;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 1.5rem;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        background: linear-gradient(to bottom, var(--bg1t), transparent);
+        color: var(--fg2);
+      }
+      
+      header::after {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6rem;
+        z-index: -1;
+        content: "";
+        -webkit-mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        backdrop-filter: blur(64px);
+      }
+
+      header nav {
+        display: flex;
+        align-self: stretch;
+        align-items: center;
+        justify-content: end;
+        gap: 1.5rem;
+      }
+
+      header a {
+        display: inline-flex;
+        align-self: stretch;
+        align-items: center;
+        color: inherit;
+      }
+
+      header nav a {
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
+      header .logo-link svg {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      footer {
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      footer .logo-link {
+        font-size: 1.25rem;
+        text-decoration: none;
+        color: var(--t2);
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        align-self: start;
+        margin-top: 1rem;
+      }
+
+      footer .logo-link svg {
+        width: 5rem;
+        height: 5rem;
+      }
+
+      footer span {
+        line-height: 150%;
+      }
+
+      footer h3 {
+        color: var(--fg2);
+        font-size: 1.1;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      footer>div {
+        display: inline-grid;
+        gap: 0.25rem;
+        align-content: start;
+        padding: 0 0.5rem;
+      }
+
+      footer div>a {
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      /*@media (orientation: portrait) {
+        header {
+          grid-template-columns: auto auto;
+        }
+      
+        header nav {
+          grid-area: 2 / 1 / 3 / 3;
+          padding-right: 1rem;
+        }
+      }*/
+
+
+      /* Default Styles For Tags */
+      a {
+        color: inherit;
+      }
+      
+      section {
+        display: grid;
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      section:first-child {
+        padding-top: 33vh;
+        position: relative;
+      }
+
+      section.blog-content {
+        padding: 2rem max(1rem, calc((100vw - 110vh)/2));
+      }
+      
+      body.home section:first-child {
+        padding-top: 20vh;
+      }
+
+      hgroup {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        text-align: center;
+      }
+
+      hgroup p {
+        text-wrap: balance;
+      }
+
+      hgroup .p-flex {
+        justify-content: center;
+      }
+
+      body.home hgroup {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 200%;
+        text-wrap: balance;
+        width: 100%;
+        color: var(--fg2);
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        color: var(--t2);
+        text-wrap: balance;
+        width: 100%;
+        font-weight: 700;
+      }
+
+      p {
+        width: 100%;
+      }
+
+      @media (orientation: portrait) {
+        hgroup {
+          text-align: left;
+          align-items: start;
+        }
+
+        body.home hgroup {
+          align-items: center;
+        }
+
+        hgroup .p-flex {
+          justify-content: start;
+        }
+      }
+      
+      /* Components */
+      .accent {
+        color: var(--t2);
+      }
+      
+      .backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -20;
+        background-color: var(--bg1);
+        background-size: cover;
+        background-position: 50% 50%;
+      }
+
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -19;
+        background: linear-gradient(to bottom, var(--bg1t2), var(--bg1));
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 0.5rem;
+      }
+
+      .cards h2 {
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        width: 100%;
+        display: inline-grid;
+        grid-template-rows: auto auto 1fr;
+        padding: 0.75rem;
+        text-decoration: none;
+        gap: 0.5rem;
+        position: relative;
+        color: var(--fg1);
+        font-size: 0.9rem;
+        border: 0.05rem solid var(--bg2);
+      }
+
+      .card:hover {
+        border-color: var(--fg2);
+      }
+
+      .card .backdrop {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3;
+        padding: 0.1rem;
+        object-fit: cover;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        backdrop-filter: blur(16px) brightness(0.4);
+      }
+
+      .card img.main {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      .card .title {
+        color: var(--fg2);
+        font-weight: 700;
+      }
+      
+      .cta {
+        text-decoration: none;
+        background: var(--fg2);
+        color: var(--bg1);
+        display: inline-flex;
+        text-transform: uppercase;
+        padding: 0 1rem;
+        font-size: 0.9rem;
+      }
+
+      p .cta {
+        margin: 1rem 0;
+      }
+
+      .dp {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.2rem;
+      }
+
+      body.home .dp {
+        width: 8rem;
+        height: 8rem;
+        border-radius: 20rem;
+        border: 0.3rem solid var(--fg1);
+      }
+
+      .p-flex {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        text-wrap: balance;
+      }
+
+      /* Blog bits */
+      .blog-content a:not(.cta) {
+        color: var(--t1);
+        text-decoration: underline;
+        text-decoration-thickness: 0.05rem;
+        text-underline-offset: 0.2rem;
+      }
+      
+      .blog-content p {
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+      }
+      
+      .blog-content table {
+        width: 100%;
+        border-collapse: collapse;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content>table th {
+        background: var(--t1);
+        color: var(--bg1);
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content>table td {
+        background: var(--bg2);
+        white-space: wrap;
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content blockquote {
+        background: var(--bg2);
+        padding: 2ch 2ch 2ch 1.5ch;
+        border-left: 0.5ch solid var(--t1);
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content blockquote>p {
+        margin-bottom: 0;
+      }
+      
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+            
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        background: var(--bg2);
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content code, .blog-content code * {
+        font-family: "Open Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--fg1);
+      }
+
+      .blog-content ul, .blog-content ol {
+        list-style-position: inside;
+        padding-left: 0ch;
+        margin-bottom: 1rem;
+      }
+    </style>
+
+    
+	  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        
+        "@type": "BlogPosting",
+        
+        "headline": "Meet The Trees of Bengaluru: Updated Tree Census Analysis",
+        "image": [
+          
+          "/assets/covers/bbmp-tree-census.webp"
+          
+        ],
+        "datePublished": "2025-11-04",
+        "dateModified": "2025-11-04",
+        "author": [{
+          "@type": "Person",
+          "name": "Karthik Devan",
+          "url": "https://kdqed.com"
+        }]
+      }
+    </script>
+		
+		
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 33.866666 33.866666">
+          <path
+            style="fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+            d="m 16.933333,10.583334 v 12.699998 l -10.9985226,-6.35 V 4.2333335 L 27.931854,16.933332 v 6.35 l -5.49926,-3.175 -16.4977836,9.525001 V 16.933332 Z"
+            id="path6" 
+          />
+          <circle
+            style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:1.75;stroke-linecap:butt;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+            id="path9"
+            cx="13.074368"
+            cy="16.933332"
+            r="1.3229166" 
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+      </a>
+      <nav>
+        <a href="/#services">Services</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a href="mailto:krtdvn@gmail.com" class="cta">Contact</a>
+    </header>
+    <main>
+      
+<section>
+  
+  <div class="backdrop" style="background-image: url(/assets/covers/bbmp-tree-census.webp)"></div>
+  
+  <hgroup>
+    <h1 class="title">
+      Meet The Trees of Bengaluru: Updated Tree Census Analysis
+    </h1>
+    <p class="subtitle">With Corporation-Wise Deep Dive</p>
+    <p class="p-flex center">
+      <img src="/assets/brand/dp2.png" class="dp" alt="Karthik Devan"/>
+      <strong>Karthik Devan</strong>
+      <span>/</span>
+      <strong>04 Nov 2025</strong>
+    </p>
+  </hgroup>
+</section>
+<section class="blog-content">
+  <p>This is a follow-up to my <a rel="external" href="https://kdqed.com/blogs/bbmp-tree-census-analysis">previous post</a> analyzing the census trees in Bengaluru. There is newer data now and more importantly 5 newer corporations that have replaced BBMP to constitute the GBA (Greater Bengaluru Authority). In this post, the main goal is to classify the trees into the 5 new corporations based on GPS coordinates and repeat the previous analyses on the latest available dataset.</p>
+<p>The dataset I used was obtained from the <a rel="external" href="https://data.opencity.in/dataset/bengaluru-tree-census-data/resource/bbmp-tree-census-data---july-2025">OpenCity Portal</a>, and it is from July 2025. This dataset consists of about 6.8 lakh trees, of which I couldn't classify about 3000 into any of the 5 corporations. I obtained the map boundaries for the 5 corporations <a rel="external" href="https://data.opencity.in/dataset/greater-bengaluru-authority-corporations-delimitation-2025/resource/greater-bengaluru-authority-five-corporations-map---september-2025">also from OpenCity</a>.</p>
+<p>All the code used in this analysis is <a rel="external" href="https://github.com/kdqed/bengaluru-tree-census-analysis">on my GitHub</a>.</p>
+<h2 id="index">Index</h2>
+<ul>
+<li>City Wide Tree Species Frequency</li>
+<li>City Wide Tree Density</li>
+<li>Unidentified Trees</li>
+<li>Central Corporation</li>
+<li>East Corporation</li>
+<li>North Corporation</li>
+<li>South Corporation</li>
+<li>West Corporation</li>
+<li>Conclusion</li>
+</ul>
+<h2 id="city-wide-tree-species-frequency">City Wide Tree Species Frequency</h2>
+<p>The top occuring 'Tree Name' in the latest dataset is 'Others' accounting for a quarter of the data. 🤷‍♂️</p>
+<table><thead><tr><th style="text-align: left">TreeName</th><th style="text-align: right">Count</th><th style="text-align: right">Percentage</th></tr></thead><tbody>
+<tr><td style="text-align: left">Others</td><td style="text-align: right">170505</td><td style="text-align: right">24.9</td></tr>
+<tr><td style="text-align: left">Pongamia Pinnata (L.) Pierre</td><td style="text-align: right">128831</td><td style="text-align: right">18.8</td></tr>
+<tr><td style="text-align: left">Swietenia Mahagoni (L.) Jacq.</td><td style="text-align: right">34842</td><td style="text-align: right">5.1</td></tr>
+<tr><td style="text-align: left">Tabebuia Rosea (Bertol) Dc.</td><td style="text-align: right">27689</td><td style="text-align: right">4.1</td></tr>
+<tr><td style="text-align: left">Saraca Asoca (Roxb.) De Wilde</td><td style="text-align: right">19007</td><td style="text-align: right">2.8</td></tr>
+<tr><td style="text-align: left">Ptychosperma Macarthuri Nichols</td><td style="text-align: right">17863</td><td style="text-align: right">2.6</td></tr>
+<tr><td style="text-align: left">Markhamia Lutea (Benth.) K.Schum</td><td style="text-align: right">14383</td><td style="text-align: right">2.1</td></tr>
+<tr><td style="text-align: left">Terminalia Catappa L</td><td style="text-align: right">13824</td><td style="text-align: right">2</td></tr>
+</tbody></table>
+<p>Other than 'Others', the top 7 species each represent more than 2% of the data, which looks pretty diverse. Pongamia Pinnata tops the list at 19% and while the next most frequent species covers about 5%.</p>
+<h2 id="city-wide-tree-density">City Wide Tree Density</h2>
+<p>The density of counted trees within the GBA bounds is shown in the below map with hexagonal bins based on <a rel="external" href="https://h3geo.org/">Uber's H3 Indexing system</a> (resolution 7).</p>
+<p><img src="https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/blr_density_map.png" alt="Bengaluru GBA Area: Density Map of Census Trees" /></p>
+<p>The counted trees account for about 962 trees per square kilometer. The corporation-wise density is in the table below:</p>
+<table><thead><tr><th style="text-align: left">Corporation</th><th style="text-align: right">Count</th><th style="text-align: right">Trees Per Sq. km</th><th style="text-align: right">% Unidentified</th></tr></thead><tbody>
+<tr><td style="text-align: left">South</td><td style="text-align: right">213982</td><td style="text-align: right">1465</td><td style="text-align: right">29.5</td></tr>
+<tr><td style="text-align: left">Central</td><td style="text-align: right">87615</td><td style="text-align: right">1125</td><td style="text-align: right">16.4</td></tr>
+<tr><td style="text-align: left">West</td><td style="text-align: right">165298</td><td style="text-align: right">1016</td><td style="text-align: right">24.9</td></tr>
+<tr><td style="text-align: left">North</td><td style="text-align: right">131274</td><td style="text-align: right">832</td><td style="text-align: right">24.3</td></tr>
+<tr><td style="text-align: left">East</td><td style="text-align: right">81915</td><td style="text-align: right">503</td><td style="text-align: right">33.3</td></tr>
+<tr><td style="text-align: left">Total</td><td style="text-align: right">680084</td><td style="text-align: right">962</td><td style="text-align: right">24.9</td></tr>
+</tbody></table>
+<p>South tops the tree density followed by Central and West. North isn't bad but East could surely has room for improvement (read Trees).</p>
+<p>With respect to identification of trees, Central seems to have done the best with least fraction of unidentified trees. Here too, East is lagging behind, with 1 in 3 trees unidentified (33.3%).</p>
+<h2 id="central-corporation">Central Corporation</h2>
+<p>Central shows an above average tree density at 1125 trees per sq. km. The proportion of identified trees has been the best among the 5 corporations.</p>
+<h3 id="tree-density-central-corporation">Tree Density - Central Corporation</h3>
+<p>The density of counted trees within the Central Corporation bounds is shown in the below map with hexagonal bins based on <a rel="external" href="https://h3geo.org/">Uber's H3 Indexing system</a> (resolution 8).</p>
+<p><img src="https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/central_density_map.png" alt="" /></p>
+<h3 id="top-5-species-central-corporation">Top 5 Species - Central Corporation</h3>
+<table><thead><tr><th style="text-align: left">TreeName</th><th style="text-align: right">Count</th><th style="text-align: right">Percentage</th></tr></thead><tbody>
+<tr><td style="text-align: left">Pongamia Pinnata (L.) Pierre</td><td style="text-align: right">8653</td><td style="text-align: right">9.9</td></tr>
+<tr><td style="text-align: left">Swietenia Mahagoni (L.) Jacq.</td><td style="text-align: right">6392</td><td style="text-align: right">7.3</td></tr>
+<tr><td style="text-align: left">Saraca Asoca (Roxb.) De Wilde</td><td style="text-align: right">5370</td><td style="text-align: right">6.1</td></tr>
+<tr><td style="text-align: left">Markhamia Lutea (Benth.) K.Schum</td><td style="text-align: right">4530</td><td style="text-align: right">5.2</td></tr>
+<tr><td style="text-align: left">Tabebuia Rosea (Bertol) Dc.</td><td style="text-align: right">3450</td><td style="text-align: right">3.9</td></tr>
+</tbody></table>
+<p>Central shows a well distributed frequency of species with no single species exceeding 10%.</p>
+<h2 id="east-corporation">East Corporation</h2>
+<p>East shows the least tree density at 503 trees per sq. km. (the city-wide average is 962). It also has the highest percentage of unidentified trees (33.3%).</p>
+<h3 id="tree-density-east-corporation">Tree Density - East Corporation</h3>
+<p>The density of counted trees within the East Corporation bounds is shown in the below map with hexagonal bins based on <a rel="external" href="https://h3geo.org/">Uber's H3 Indexing system</a> (resolution 8).</p>
+<p><img src="https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/east_density_map.png" alt="" /></p>
+<h3 id="top-5-species-east-corporation">Top 5 Species - East Corporation</h3>
+<table><thead><tr><th style="text-align: left">TreeName</th><th style="text-align: right">Count</th><th style="text-align: right">Percentage</th></tr></thead><tbody>
+<tr><td style="text-align: left">Pongamia Pinnata (L.) Pierre</td><td style="text-align: right">11782</td><td style="text-align: right">14.4</td></tr>
+<tr><td style="text-align: left">Swietenia Mahagoni (L.) Jacq.</td><td style="text-align: right">5239</td><td style="text-align: right">6.4</td></tr>
+<tr><td style="text-align: left">Tabebuia Rosea (Bertol) Dc.</td><td style="text-align: right">4643</td><td style="text-align: right">5.7</td></tr>
+<tr><td style="text-align: left">Markhamia Lutea (Benth.) K.Schum</td><td style="text-align: right">2220</td><td style="text-align: right">2.7</td></tr>
+<tr><td style="text-align: left">Thespesia Populnea</td><td style="text-align: right">2095</td><td style="text-align: right">2.6</td></tr>
+</tbody></table>
+<p>Of the top 5 species, Pongamia alone accounts for 14.4% of the trees, which is roughly 1 in 7.</p>
+<h2 id="north-corporation">North Corporation</h2>
+<p>North does moderately well compared to the city-wide averages in terms of tree density and tree identification. The tree density is 832 trees per sq. km., which is somewhat below the city-wide average of 962. Roughly in 1 in 4 trees haven't been identified (24.3 %).</p>
+<h3 id="tree-density-north-corporation">Tree Density - North Corporation</h3>
+<p>The density of counted trees within the North Corporation bounds is shown in the below map with hexagonal bins based on <a rel="external" href="https://h3geo.org/">Uber's H3 Indexing system</a> (resolution 8).</p>
+<p><img src="https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/north_density_map.png" alt="" /></p>
+<h3 id="top-5-species-north-corporation">Top 5 Species - North Corporation</h3>
+<table><thead><tr><th style="text-align: left">TreeName</th><th style="text-align: right">Count</th><th style="text-align: right">Percentage</th></tr></thead><tbody>
+<tr><td style="text-align: left">Pongamia Pinnata (L.) Pierre</td><td style="text-align: right">31963</td><td style="text-align: right">24.3</td></tr>
+<tr><td style="text-align: left">Swietenia Mahagoni (L.) Jacq.</td><td style="text-align: right">9262</td><td style="text-align: right">7.1</td></tr>
+<tr><td style="text-align: left">Tabebuia Rosea (Bertol) Dc.</td><td style="text-align: right">9245</td><td style="text-align: right">7</td></tr>
+<tr><td style="text-align: left">Markhamia Lutea (Benth.) K.Schum</td><td style="text-align: right">4165</td><td style="text-align: right">3.2</td></tr>
+<tr><td style="text-align: left">Syzygium Cumini (L.) Skeels</td><td style="text-align: right">3654</td><td style="text-align: right">2.8</td></tr>
+</tbody></table>
+<p>Of the top 5 species, Pongamia accounts for roughly 1 in 4 trees. The distribution looks less diverse compared to other corporations.</p>
+<h2 id="south-corporation">South Corporation</h2>
+<p>South the tops the chart for tree density with 1465 trees per sq. km. compared to the city wide average of 965. However, it could do better with identifying the trees being counted, with 29.5% of the counted trees not having a species name.</p>
+<h3 id="tree-density-south-corporation">Tree Density - South Corporation</h3>
+<p>The density of counted trees within the South Corporation bounds is shown in the below map with hexagonal bins based on <a rel="external" href="https://h3geo.org/">Uber's H3 Indexing system</a> (resolution 8).</p>
+<p><img src="https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/south_density_map.png" alt="" /></p>
+<h3 id="top-5-species-south-corporation">Top 5 Species - South Corporation</h3>
+<table><thead><tr><th style="text-align: left">TreeName</th><th style="text-align: right">Count</th><th style="text-align: right">Percentage</th></tr></thead><tbody>
+<tr><td style="text-align: left">Pongamia Pinnata (L.) Pierre</td><td style="text-align: right">41086</td><td style="text-align: right">19.2</td></tr>
+<tr><td style="text-align: left">Ptychosperma Macarthuri Nichols</td><td style="text-align: right">10206</td><td style="text-align: right">4.8</td></tr>
+<tr><td style="text-align: left">Tabebuia Rosea (Bertol) Dc.</td><td style="text-align: right">7268</td><td style="text-align: right">3.4</td></tr>
+<tr><td style="text-align: left">Swietenia Mahagoni (L.) Jacq.</td><td style="text-align: right">6573</td><td style="text-align: right">3.1</td></tr>
+<tr><td style="text-align: left">Saraca Asoca (Roxb.) De Wilde</td><td style="text-align: right">6132</td><td style="text-align: right">2.9</td></tr>
+</tbody></table>
+<p>Of the top 5 species, Pongamia accounts for roughly 1 in 5 trees. South could work on having a more diverse distribution of trees.</p>
+<h2 id="west-corporation">West Corporation</h2>
+<p>West Corporation is the closest to the city-wide average both in terms of tree density (1016 trees per sq. km.) as well as percentage of unidentified trees (24.9 %).</p>
+<h3 id="tree-density-west-corporation">Tree Density - West Corporation</h3>
+<p>The density of counted trees within the West Corporation bounds is shown in the below map with hexagonal bins based on <a rel="external" href="https://h3geo.org/">Uber's H3 Indexing system</a> (resolution 8).</p>
+<p><img src="https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/west_density_map.png" alt="" /></p>
+<h3 id="top-5-species-west-corporation">Top 5 Species - West Corporation</h3>
+<table><thead><tr><th style="text-align: left">TreeName</th><th style="text-align: right">Count</th><th style="text-align: right">Percentage</th></tr></thead><tbody>
+<tr><td style="text-align: left">Pongamia Pinnata (L.) Pierre</td><td style="text-align: right">34960</td><td style="text-align: right">21.1</td></tr>
+<tr><td style="text-align: left">Swietenia Mahagoni (L.) Jacq.</td><td style="text-align: right">7320</td><td style="text-align: right">4.4</td></tr>
+<tr><td style="text-align: left">Wrightia Tinctoria (Roxb.) R. Br</td><td style="text-align: right">5763</td><td style="text-align: right">3.5</td></tr>
+<tr><td style="text-align: left">Ptychosperma Macarthuri Nichols</td><td style="text-align: right">4619</td><td style="text-align: right">2.8</td></tr>
+<tr><td style="text-align: left">Acacia Auriculiformis Cunn. Ex Benth</td><td style="text-align: right">4573</td><td style="text-align: right">2.8</td></tr>
+</tbody></table>
+<p>Similar to South, Pongamia accounts for roughly 1 in 5 trees. West could also work on having a more diverse distribution of trees.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>With the currently available data, it seems South, West, and Central would be the best corporations to live in if you're looking for tree cover. North could use some more trees and East needs a lot more trees!</p>
+<p>In terms of the census going forward, we aren't really sure how the new corporations would handle each of their jurisdictions, but all corporations could do better with identifying all the counted species.</p>
+
+</section>
+
+    </main>
+    <footer class="cards">
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+        <span>Karthik Devan (@kdqed)</span>
+      </a>
+      <div>
+        <h3>Services</h3>
+        <a href="https://github.com/kdqed">Fractional CTO/Engineering</a>
+        <a href="/ai-automations/">AI Automations</a>
+        <a href="/technical-writing/">Technical Writing</a>
+        <a href="/cybersecurity/">Cybersecurity</a>
+        <a href="/data-analysis/">Data Analysis</a>
+        <a href="/seo/">SEO/AEO/GEO</a>
+        <a href="/game-design/">Game Design</a>
+        <a href="/branding/">Branding</a>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <a href="mailto:krtdvn@gmail.com">Email: krtdvn@gmail.com</a>
+        <a href="https://github.com/kdqed">GitHub</a>
+        <a href="https://www.producthunt.com/@kdqed">ProductHunt</a>
+        <a href="https://linkedin.com/in/kdqed">LinkedIn</a>
+        <a href="/feed.xml">Feed</a>
+        <a href="https://mapscrollerdiaries.substack.com">Travel Blog</a>
+        <a href="https://instagram.com/kdqed">Instagram</a>
+        <a href="https://x.com/kdqed">X</a>
+      </div>
+    </footer>
+  </body>
+</html>

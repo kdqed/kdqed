@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://w3.org" version="2.0">
+    <channel>
+      <title></title>
+      <link>https://kdqed.com</link>
+      <description></description>
+      <generator>Zola</generator>
+      <language>en</language>
+      <atom:link href="https://kdqed.com/feed.xml" rel="self" type="application/rss+xml"/>
+      <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>List Subdomains From Google By Recursive Negation</title>
+          <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/subdomain-listing-recursive-negation/</link>
+          <guid>https://kdqed.com/blog/subdomain-listing-recursive-negation/</guid>
+          <description xml:base="https://kdqed.com/blog/subdomain-listing-recursive-negation/">&lt;p&gt;Listing subdomains for a given domain is a routine part of the security analysis and attack surface mapping. There are several ways to do it, and one of them is to simply check a search engine&#39;s index. But how does one get all the unique subdomains a search engine (say Google) knows? That&#39;s exactly what I&#39;ll show you in this blog. I also made a &lt;a rel=&quot;external&quot; href=&quot;https://pypi.org/project/subrng/&quot;&gt;command line tool to do this.&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;the-method&quot;&gt;The Method&lt;/h2&gt;
+&lt;p&gt;I&#39;ll use the domain netflix.com for demonstration. The core idea is to use the &lt;code&gt;site:&lt;/code&gt; filter in a search, to include a wildcard subdomain (&lt;code&gt;*.netflix.com&lt;/code&gt;) and iteratively keep excluding specific subdomains that you discover as you go. You iterate until Google runs out of results. First, let me illustrate in plain English.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Hey Google, what pages do you have from &amp;lt;something&amp;gt;.netflix.com?&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Google shows me 10 pages from 4 different subdomains&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Alright, what pages do you have from &amp;lt;something&amp;gt;.netflix.com that are not from these 4 subdomains?&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Google shows me 10 pages from 4 more different subdomains&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Alright, what pages do you have from &amp;lt;something&amp;gt;.netflix.com that are not from these 8 subdomains?&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Google shows me 7 pages from 3 more different subdomains&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Alright, what pages do you have from &amp;lt;something&amp;gt;.netflix.com that are not from these 11 subdomains?&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Google says my search did not match any documents&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;We&#39;ve hit the end. We now have 11 subdomains, apart from the root &lt;code&gt;netflix.com&lt;/code&gt; itself. Now, the actual queries used:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;site:*.netflix.com&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;site:*.netflix.com -site:www.netflix.com -site:about.netflix.com -site:help.netflix.com -site:jobs.netflix.com&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;site:*.netflix.com -site:www.netflix.com -site:about.netflix.com -site:help.netflix.com -site:jobs.netflix.com -site:ir.netflix.com -site:www3.stage.netflix.com -site:www2.stage.netflix.com -site:media.netflix.com&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;site:*.netflix.com -site:www.netflix.com -site:about.netflix.com -site:help.netflix.com -site:jobs.netflix.com -site:ir.netflix.com -site:www3.stage.netflix.com -site:www2.stage.netflix.com -site:media.netflix.com -site:techblog.netflix.com -site:research.netflix.com -site:qr.netflix.com&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;the-tool&quot;&gt;The Tool&lt;/h2&gt;
+&lt;p&gt;I made &lt;a rel=&quot;external&quot; href=&quot;https://pypi.org/project/subrng/&quot;&gt;subrng&lt;/a&gt; to semi-automate this using Playwright. The only thing you have to do is solve CAPTCHAs, if they show up.&lt;/p&gt;
+&lt;p&gt;Install it with &lt;code&gt;uv&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;uv tool install subrng
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Use it:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;subrng netflix.com
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It&#39;s &lt;a rel=&quot;external&quot; href=&quot;https://github.com/kdqed/subrng&quot;&gt;free and open source!&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Can Interactive Blogs Dodge the AI Overview and Get You Human Traffic?</title>
+          <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/interactive-blog-posts/</link>
+          <guid>https://kdqed.com/blog/interactive-blog-posts/</guid>
+          <description xml:base="https://kdqed.com/blog/interactive-blog-posts/">&lt;p&gt;Made the pre-launch website for my language learning platform Kaliri. I shipped it with an interesting experiment. Can interactive pages that can be only experienced by humans get traffic onto the site instead of being just summarized in the overview? I tried this by putting interactive toggles and audio samples for basic phrases in nine languages:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/spanish&quot;&gt;Spanish Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/german&quot;&gt;German Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/japanese&quot;&gt;Japanese Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/korean&quot;&gt;Korean Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/kannada&quot;&gt;Kannada Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/french&quot;&gt;French Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/italian&quot;&gt;Italian Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/russian&quot;&gt;Russian Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://kaliri.app/basics/dutch&quot;&gt;Dutch Basics Interactive Cheatsheet&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;What do y’all think? Have you tried adding interactive content to your sites?&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Lima: The Edge Of My World</title>
+          <pubDate>Mon, 22 Jun 2026 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/lima-edge-of-my-world/</link>
+          <guid>https://kdqed.com/blog/lima-edge-of-my-world/</guid>
+          <description xml:base="https://kdqed.com/blog/lima-edge-of-my-world/">&lt;p&gt;Last year, I had the privelege of going to Lima, walking along the beautiful cliffside from Barranco to Miraflores. On the other side of the cliff was the Pacific Ocean. Cold and wide. The world is round and circumnavigable and all that, but I don’t see myself taking a ship or a flight from South America to Australia any time soon (it’s cheaper to fly straight from my hometown). So, for practical purposes, the west coast of South America is one edge of the world I live in today. And being there was a special existential experience.&lt;/p&gt;
+&lt;p&gt;A poet friend of mine had once asked “Who do you want to walk to the end of the universe with?”. Turns out it was going to be a solo trip. Also turns out, I can always go back with somebody. Fun right?&lt;/p&gt;
+&lt;p&gt;And here’s the poem I write about being there and doing that cliffside walk:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Lima: The Edge Of My World
+---
+
+I walked on the edge
+Of my current existence
+Beyond it, a vast ocean
+Of emptiness and silence
+
+I&amp;#39;d come to see the
+Edge, not the beyond
+The latter could wait
+For it had forever
+
+But now at the edge
+Life was in bloom
+Kids walking, Teens surfing
+Lovers marrying, Hermits strolling
+
+Life bloomed in winter
+Under a gloomy sky
+Cold winds from beyond
+Met the warmth within
+
+The sun went down
+But the edge lit up
+The beyond faded out
+And the show went on
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;I’ll leave the poem for you to dig metaphors out of (or Literature teachers 500 years later, that would be an achievement). Except for this one thing: I sat down for ~2 hours in a cliffside park to get a timelapse of the city lights turning on after sunset, and in those 2 hours I saw a couple get married behind me. The bride, the groom, and maybe 3 other people. The groom was in his workout clothes (maybe that’s how they met). I think that’s my dream wedding and it was really fun to watch. And here’s the timelapse:&lt;/p&gt;
+&lt;iframe src=&quot;https://www.youtube.com/embed/FERUcJ4yzPA?si=LIePPPnxHcq932MQ&quot; title=&quot;YouTube video player&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allowfullscreen style=&quot;width: 100%; aspect-ratio: 16 / 9;&quot;&gt;&lt;/iframe&gt;
+</description>
+      </item>
+      <item>
+          <title>Take Breaks Please</title>
+          <pubDate>Sat, 21 Mar 2026 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/take-breaks-please/</link>
+          <guid>https://kdqed.com/blog/take-breaks-please/</guid>
+          <description xml:base="https://kdqed.com/blog/take-breaks-please/">&lt;p&gt;Recently, I rode my motorbike to a place about 7 hours away from my home city, to just have a workation for a few days. This is not the first time I have done this. This is not the first time other travelers have reacted to me doing a long bike ride. This is not the first time foreign travelers and Indian travelers have reacted differently.&lt;/p&gt;
+&lt;p&gt;So here&#39;s how it goes:&lt;/p&gt;
+&lt;h2 id=&quot;foreign-travelers&quot;&gt;Foreign Travelers&lt;/h2&gt;
+&lt;p&gt;Them: How long did it take you?&lt;/p&gt;
+&lt;p&gt;Me: 7 hours&lt;/p&gt;
+&lt;p&gt;Them: Not bad...&lt;/p&gt;
+&lt;h2 id=&quot;indian-travelers&quot;&gt;Indian Travelers&lt;/h2&gt;
+&lt;p&gt;Them: How long did it take you?&lt;/p&gt;
+&lt;p&gt;Me: 7 hours&lt;/p&gt;
+&lt;p&gt;Them: Damn how did you do that?!! That&#39;s pretty long. Come on, you must have surely taken breaks in between.&lt;/p&gt;
+&lt;p&gt;Me: Yeah, of course. I took 4 breaks, why wouldn&#39;t I?&lt;/p&gt;
+&lt;h2 id=&quot;ok-what-s-the-point&quot;&gt;Ok, What&#39;s The Point?&lt;/h2&gt;
+&lt;p&gt;The point, with Indians, is that gasp at the idea of taking a break. The surprise. The non-intuitiveness of the simple option of taking a f#$%in break. And when I meet travelers from other countries, they&#39;re on a break after high school, a break after college, or a sabbatical from work.&lt;/p&gt;
+&lt;p&gt;With Indians, we are taught to run continuously from day 1. Run through school, get into college immediately, get a job right after college, get married right after, have kids asap, and subject them through this brakeless transit through life to a fixed destination called death. And it&#39;s not just the big-picture of life, it&#39;s also the smaller things. No other country I&#39;ve been to honks as much as India does on the roads, and I&#39;m sure at least 50% of the honks happen because one doesn&#39;t want to stop and look around before getting past a cross road. I was taught to honk, so if there is somebody else coming in, they would honk in reply. I was taught its okay to send a wave of noise pollution through the air in order to avoid using my brake. You see, this idea of non-stop motion had not only ruined my mental peace but of others too. This problem is not just temporal, it is spatial too. Tailgating, squeezing into each other in queues, stuffing houses with all kinds of furniture without breathing space. But that&#39;s a separate rant.&lt;/p&gt;
+&lt;p&gt;In other countries, the typical norm is to slow down / stop, visually inspect and proceed. After witnessing the difference, it took me a good year or two to stop honking and do this instead (literally with my bike and metaphorically with life).&lt;/p&gt;
+&lt;h2 id=&quot;conclusion-take-breaks-use-brakes&quot;&gt;Conclusion: Take Breaks, Use Brakes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Don&#39;t honk when you can use the brake instead. Commute in peace.&lt;/li&gt;
+&lt;li&gt;Take breaks on long rides, you don&#39;t get prizes for not doing so&lt;/li&gt;
+&lt;li&gt;Take that sabbatical&lt;/li&gt;
+&lt;li&gt;Go one a month-long honeymoon&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Because the journey of life is only taking you to death. There is no need to rush to that destination. You&#39;re definitely not going miss it by getting there late.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>AI &amp; Iron Man: Why is the Man inside the Iron instead of vibing?</title>
+          <pubDate>Wed, 18 Mar 2026 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/iron-man-got-no-vibes/</link>
+          <guid>https://kdqed.com/blog/iron-man-got-no-vibes/</guid>
+          <description xml:base="https://kdqed.com/blog/iron-man-got-no-vibes/">&lt;p&gt;As LLMs get better and better equipped with good tooling, most AI evangelists are selling the &quot;AI will replace our workforce&quot; narrative. The most notorious is probably Andrej Karpathy who came up with the idea of &#39;vibing&#39;, and quite often posts &quot;Look how much my AI did without me touching anything&quot;. Such things, in my opinion, are purely marketing gimmicks. I&#39;d say, typically a human + AI workflow is surely better and often faster than running Claude Code and watching it struggle for 2 hours. Other similar narratives go like &quot;English is going to be the only programming language&quot; and &quot;no one is going to read/write code anymore&quot;. Another one: &quot;Everyone is going to be a manager, no more engineers.&quot;&lt;/p&gt;
+&lt;p&gt;However, from my experience, and of several folks I know personally, AI has been only a great amplifier and augmenter of skills and talents that folks already have. And of incompetencies too. Somebody recently described a project to me and asked &quot;Can Claude Code do this?&quot;, and I replied: &quot;Depends on who uses Claude Code&quot;. One can use Claude to generate 10000 lines of React slop or 100 lines of vanilla JS that does the same thing. It depends.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Hot take: AI only makes things faster if you know what you&#39;re doing&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;One of the ways I&#39;ve been describing this experience of mine to other folks is the Iron Man narrative. Why is the Man still inside in the Iron when he has JARVIS to control the Iron and a whole fleet of Irons? I asked Gemini this question, and what we can learn about AI replacing people from this analogy. I&#39;m paraphrasing the conversation below.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Me&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;Why does Tony Stark stay inside the suit in Iron Man and all the other movies/comics when he can just command it remotely?&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Gemini&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;While Tony Stark does frequently use remote-operated suits (like the &quot;Iron Legion&quot; in Iron Man 3 or the &quot;Sentry Mode&quot; in Spider-Man: Homecoming), there are several strategic and narrative reasons why he usually chooses to stay inside the armor.&lt;/p&gt;
+&lt;h3 id=&quot;1-latency-and-signal-interference&quot;&gt;1. Latency and Signal Interference&lt;/h3&gt;
+&lt;p&gt;In a high-stakes dogfight or a battle against superpowered beings, even a millisecond of lag can be fatal. Remote piloting relies on a data link that can be jammed, hacked, or physically obstructed by deep-underground bunkers or atmospheric interference. By being physically present, Tony ensures a zero-latency connection between his brain and the suit&#39;s HUD and movement systems.&lt;/p&gt;
+&lt;h3 id=&quot;2-the-human-element-and-intuition&quot;&gt;2. The &quot;Human Element&quot; and Intuition&lt;/h3&gt;
+&lt;p&gt;Tony often argues that the suit is an extension of himself, not just a drone. Artificial intelligence (like JARVIS or FRIDAY) is excellent at calculations, but it lacks the unpredictable human intuition needed to outsmart an opponent. Being in the suit allows him to make split-second &quot;gut&quot; decisions that an algorithm might not prioritize, such as self-sacrifice or creative problem-solving.&lt;/p&gt;
+&lt;h3 id=&quot;3-survivability-and-life-support&quot;&gt;3. Survivability and Life Support&lt;/h3&gt;
+&lt;p&gt;The Iron Man suit isn&#39;t just a weapon; it is a high-tech life-support system. In the early films, it literally kept his heart beating. Even after his surgery, the suit provides:&lt;/p&gt;
+&lt;p&gt;Physical Protection: Tony is a &quot;glass cannon&quot;—a genius human who is physically vulnerable. The safest place for him on a battlefield is inside the most durable object in the room.&lt;/p&gt;
+&lt;p&gt;Environmental Control: It allows him to survive in the vacuum of space, underwater, or in toxic environments where he might need to lead or command from the front.&lt;/p&gt;
+&lt;h3 id=&quot;4-accountability-and-leadership&quot;&gt;4. Accountability and Leadership&lt;/h3&gt;
+&lt;p&gt;From a character standpoint, Tony struggles with the idea of &quot;automated&quot; protection (which is the central conflict of Avengers: Age of Ultron). He feels a moral obligation to be the one pulling the trigger or taking the hits. Leading from a remote bunker would distance him from the consequences of his actions—a detachment he spent his entire post-Afghanistan life trying to avoid.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Me&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;Apply this analogy to AI models and tell me how they will impact work&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;Gemini&lt;/strong&gt;:&lt;/p&gt;
+&lt;p&gt;The &quot;Pilot vs. Remote&quot; analogy perfectly maps onto the current evolution of AI in the workplace. Just as Tony Stark shifted from being the sole operator to managing an &quot;Iron Legion,&quot; we are moving from AI as a tool to AI as an agent.&lt;/p&gt;
+&lt;p&gt;Here is how that analogy translates to the future of work:&lt;/p&gt;
+&lt;h3 id=&quot;1-the-in-the-suit-era-ai-as-an-exoskeleton&quot;&gt;1. The &quot;In-the-Suit&quot; Era: AI as an Exoskeleton&lt;/h3&gt;
+&lt;p&gt;In this phase, the human is the pilot. You aren&#39;t &quot;remote&quot;; you are using AI to augment your own physical or cognitive limits.&lt;/p&gt;
+&lt;p&gt;The Impact: Increased individual &quot;torque.&quot; A single developer, designer, or auditor can do the work of a small team because the &quot;suit&quot; (AI) handles the heavy lifting, data processing, and rote movements.&lt;/p&gt;
+&lt;p&gt;The Key: You still bear the risk and provide the intuition. If the &quot;suit&quot; fails, you are the one on the ground.&lt;/p&gt;
+&lt;h3 id=&quot;2-the-iron-legion-era-ai-as-autonomous-agents&quot;&gt;2. The &quot;Iron Legion&quot; Era: AI as Autonomous Agents&lt;/h3&gt;
+&lt;p&gt;This is the &quot;remote command&quot; stage. Instead of doing the work, you are the Commander. You deploy &quot;suits&quot; (specialized AI agents) to handle specific tasks—one for research, one for drafting, one for testing.&lt;/p&gt;
+&lt;p&gt;The Impact: Shift from Execution to Orchestration. Your value isn&#39;t in how well you &quot;fly&quot; the suit, but in how well you coordinate the fleet.&lt;/p&gt;
+&lt;p&gt;The Risk: Just like Tony&#39;s remote suits, this introduces &quot;latency&quot; in quality control and the risk of &quot;signal interference&quot; (hallucinations or misaligned goals).&lt;/p&gt;
+&lt;h3 id=&quot;3-the-human-element-the-moral-center&quot;&gt;3. The &quot;Human Element&quot; (The Moral Center)&lt;/h3&gt;
+&lt;p&gt;The biggest impact on work will be the re-valuation of intuition. As AI becomes better at &quot;remote&quot; execution (the calculations), the &quot;pilot in the suit&quot; becomes more important for the things AI can&#39;t simulate:&lt;/p&gt;
+&lt;p&gt;Accountability: AI can generate a solution, but a human must own the consequences.&lt;/p&gt;
+&lt;p&gt;Edge Cases: In a &quot;battle&quot; (a complex, unprecedented business or technical crisis), the algorithm might lack the &quot;gut feeling&quot; to pivot.&lt;/p&gt;
+&lt;p&gt;Empathy: Human-to-human leadership remains the one thing you can&#39;t command remotely through a drone.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The &quot;Ultron&quot; Warning&lt;/strong&gt;:
+Tony Stark’s biggest mistake was trying to &quot;put a suit of armor around the world&quot; without enough human oversight. In a professional context, over-reliance on automated &quot;remote&quot; AI can lead to Technical Debt and a loss of specialized knowledge. If no one knows how to fly the suit manually, you’re in trouble when the signal goes down.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;P.S.: Tony Stark risks his life to be the man in the suit despite having the most advanced AI on the planet. Hands-on engineering is often zero-risk and high-return (higher return when AI is skillfully used).&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Bengaluru Metro: Ridership Data For Revenue Optimization</title>
+          <pubDate>Mon, 23 Feb 2026 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/bmrcl-ridership-revenue-analysis/</link>
+          <guid>https://kdqed.com/blog/bmrcl-ridership-revenue-analysis/</guid>
+          <description xml:base="https://kdqed.com/blog/bmrcl-ridership-revenue-analysis/">&lt;p&gt;Bengaluru metro was once again in the news for a proposed price hike which was subsequently put on hold. It is already the most expensive metro network in India and achieving profitability is usually cited as the motivation for price hikes. First and foremost, a metro network does not need to be profitable in my opinion. Profitability was never the question while building Vidhana Soudha or even the Ejipura flyover for that matter. In a city like Bengaluru choked with traffic, it is worth spending the taxpayer money on metro for the common benefit even if it is not profitable. The true success of the metro system lies in the number of precious human hours saved from being behind the steering wheel/handle. Finally, as a civil society we&#39;d be better off transferring the burden of profitability from core infrastructure to those useless 10-minute services. Why should metro be profitable when even Zepto isn&#39;t?&lt;/p&gt;
+&lt;p&gt;Having said that, it is worth looking into what can be done to increase the revenue, and exploring what the ridership data has to say about the revenue. The wonderful folks at &lt;a rel=&quot;external&quot; href=&quot;https://diagramchasing.fun/&quot;&gt;diagramchasing.fun&lt;/a&gt; filed an RTI to get the daily ridership data of Namma Metro for the period between August 1st and 18th, 2025 and &lt;a rel=&quot;external&quot; href=&quot;https://diagramchasing.fun/2025/how-bangalore-uses-the-metro&quot;&gt;wrote an interactive blog post&lt;/a&gt; pulling out some fun facts and analyses from the data. The raw data itself consisted of multiple fields, out of which I took specific interest in the large table detailing how many passengers travelled between each station pair during each hour of each day in the said period. I enriched this data by adding the number of stations between these station pairs and revenue generated in that hour for the station pair. The raw data including my enhancements is available at &lt;a rel=&quot;external&quot; href=&quot;https://github.com/Vonter/bmrcl-ridership-hourly&quot;&gt;https://github.com/Vonter/bmrcl-ridership-hourly&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;The next question is, can we use this data to explore some ideas to optimize pricing and increase the revenue? Let&#39;s dive right in!&lt;/p&gt;
+&lt;h2 id=&quot;1-trend-of-number-of-stations-travelled&quot;&gt;1. Trend of Number of Stations Travelled&lt;/h2&gt;
+&lt;p&gt;Bangalore metro, like most other Indian networks is priced primarily based on the number of stations you travel once you enter the system. This is unlike many other systems such as New York&#39;s MTA or Mexico City Metro which charge a flat fare for you to enter the system regardless of where you&#39;re travelling. Assuming such a distance-based pricing scheme is for enforcing some sense of fairness, let&#39;s look at how that has worked out. Below is the distribution showing number of stations travelled in the metro system on the X-axis, with the number of people travelling for that many number of stations and the revenue generated for the same, on the Y-axis:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/assets/posts/bmrcl-ridership-revenue-analysis/no_of_stations.png&quot; alt=&quot;BMRCL Ridership/Revenue vs. No. of Stations&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;From the above chart, we see that ridership peaks around 3-5 stations while the revenue peaks around 11-12 stations. In general, the ridership curve is to the left of the revenue curve. This means, on a per ride basis, folks who use the metro for short distances are contributing disproportionately lesser to the revenue than folks who travel longer. In one sense of fairness, if we try to have each ride contributing equally to the revenue, both the curves need to overlap. One way of attempting this is to increase the price by a disproportionately higher rate for shorter distances than for longer distances. Whenever the next price hike is considered, the maximum could stay at ₹90 or even be reduced a bit, while the minimum can be hiked to ₹15 or ₹20.&lt;/p&gt;
+&lt;h2 id=&quot;2-ridership-vs-date&quot;&gt;2. Ridership vs. Date&lt;/h2&gt;
+&lt;p&gt;Let&#39;s look at the ridership for each day in the 18-day period the data is available for:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/assets/posts/bmrcl-ridership-revenue-analysis/dates.png&quot; alt=&quot;BMRCL Ridership vs. Date&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;From the above data, we see a weekly pattern, with an increase after after the inaugration of the Yellow Line on August 10th. One interesting, non-intuitive observation is that Friday ridership is almost equal to Saturday ridership for all the 3 fridays in the time period (not just for August 15th, which is a holiday). One would typically expect weekdays to have similar ridership and weekends much lesser than that, the pattern here suggests most people commuting to work on either 4 days of the week or 6 days of the week, while Sunday is a holiday.&lt;/p&gt;
+&lt;p&gt;To motivate more folks to use the metro, while also using the unused capacity on Friday, Saturday and Sunday, there could be special discount schemes for those days. For example, on the New York MTA, if one completes 12 rides within a week using the same card, their subsequent rides in that week are free. On similar lines, perhaps we could have standard pricing for the first 8 rides in the week (4 days of to and fro work commute), a discount for the next 4, and everything after that discounted further or free. This system is just easier to communicate and implement with existing metro cards over dedicated passes which have to be bought separately by passengers.&lt;/p&gt;
+&lt;h2 id=&quot;3-revenue-vs-hour&quot;&gt;3. Revenue vs. Hour&lt;/h2&gt;
+&lt;p&gt;Let&#39;s look at how ridership varies by the hour of the day:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/assets/posts/bmrcl-ridership-revenue-analysis/hour.png&quot; alt=&quot;BMRCL Ridership vs. Hour&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Aside from the figure looking like a cat&#39;s face, it shows two very obvious peaks when people go to work and return from work. Perhaps there could be a discount for non-peak hours to have more folks commuting during those hours?&lt;/p&gt;
+&lt;h2 id=&quot;4-ridership-vs-station&quot;&gt;4. Ridership vs. Station&lt;/h2&gt;
+&lt;p&gt;One of the significant sources of non-fare revenue are the stations themselves. The stations have real estate that can be turned into revenue by renting space for commerical activities and advertisements. Some stations have already been monetized via naming rights as well. In any case, it would be disappointing to see a commercialization to the extent of some Chennai Metro stations. These stations have been externally branded so much that they don&#39;t even look like metro stations any more.&lt;/p&gt;
+&lt;p&gt;When we start looking at the station as the fundamental unit of non-fare revenue, it would make sense to evaluate each station by it&#39;s footfall to assess its value in some sense. So let&#39;s look at the stations that have the most footfall as origin or destination stations:&lt;/p&gt;
+&lt;p&gt;Top 10 Origin Stations:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;Origin Station&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Ridership&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Nadaprabhu Kempegowda Station, Majestic&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;626056&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Benniganahalli&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;469307&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Indiranagar&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;380598&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Mahatma Gandhi Road&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;372369&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Krishnarajapura&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;327496&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Mantri Square Sampige Road&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;295139&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Chickpete&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;284844&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Yeshwantpur&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;251692&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Jayanagar&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;237281&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Cubbon Park&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;234919&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Top 10 Destination Stations:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;Destination Station&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Ridership&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Nadaprabhu Kempegowda Station, Majestic&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;842201&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Benniganahalli&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;412103&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Indiranagar&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;401228&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Mahatma Gandhi Road&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;383640&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Chickpete&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;305663&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Krishnarajapura&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;304195&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Mantri Square Sampige Road&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;297666&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Yeshwantpur&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;258883&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Krantivira Sangolli Rayanna Railway Station&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;248569&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Jayanagar&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;244231&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;The top 6 on either list are the same, amongst the next 4, Yeshwantpur and Jayanagar occur on both lists. These are the stations that could be prioritized for non-fare revenue.&lt;/p&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;In this blog, I tried to look at how the metro ridership could be used to make some pricing and revenue decisions. Of course, the data considered here is very limited and the suggestions and decisions are subject to change with more extensive data. So effectively, these sections are just a presentation of some metrics we can use in the revenue department.&lt;/p&gt;
+&lt;p&gt;Finally, quoting the original &lt;a rel=&quot;external&quot; href=&quot;https://diagramchasing.fun/2025/how-bangalore-uses-the-metro#:~:text=All%20the%20above,like%20this%20regularly.&quot;&gt;diagramchasing blog&lt;/a&gt;:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;All the above analysis stems from a single dataset. For organizations such as BMRCL, the takeaway should be obvious, which is to release this data regularly. When data is available and covers a long period of time, it can be used to answer a much wider range of questions, more accurately and with greater detail. You can’t beat the cost of getting analysis and insights from the public, for free. If you are from BMRCL (or another government agency), please consider releasing data like this regularly.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;footnotes&quot;&gt;Footnotes&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;This analysis is based on the &lt;a rel=&quot;external&quot; href=&quot;https://github.com/Vonter/bmrcl-ridership-hourly&quot;&gt;BMRCL ridership data&lt;/a&gt; obtained and published by &lt;a rel=&quot;external&quot; href=&quot;https://orcid.org/0009-0003-2627-7788&quot;&gt;Vivek Matthew&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;The code used for the analysis is &lt;a rel=&quot;external&quot; href=&quot;https://github.com/kdqed/bmrcl-ridership-revenue&quot;&gt;on my GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+      </item>
+      <item>
+          <title>Linkin Park in Bengaluru 2026 - A Very Personal Account</title>
+          <pubDate>Tue, 10 Feb 2026 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/linkin-park-bengaluru-personal-account/</link>
+          <guid>https://kdqed.com/blog/linkin-park-bengaluru-personal-account/</guid>
+          <description xml:base="https://kdqed.com/blog/linkin-park-bengaluru-personal-account/">&lt;p&gt;There are very few things that I’m obsessively a fan of, and two of those things are Linkin Park and the city of Bangalore. These two have been two huge constants in my life, and watched me, or rather watched over me as I’ve grown from crawling around the floor to hiking snow-ridden mountain passes 3 continents away from home. This blog is a very personal (and hence verbose) account of what the city and the band mean to me, and about the special experience of watching these two come together, that is, Linkin Park doing their first ever show in Bengaluru (and in India as well).&lt;/p&gt;
+&lt;p&gt;I was born in Bangalore and have spent the majority of my life here, and the city has grown wonderfully with me. It has grown from being a retirement town to a startup capital and economic powerhouse. The huge and diverse population coming into the city, paired with the entrepreneurial spirit, means there is a community or a center for any activity or niche interest that you might have. In the last 2 weeks of January, I’ve organized a walking tour, gone rifle shooting, done some basic calisthenics in a lakeside park, gone bouldering, and led a team in a scavenger hunt, all within walking distance of where I live. What started with Akkipete and Ragipete is now brimming with quinoa and sourdough in every corner. It feels like with every new interest or idea that I pick up, I unlock a different part of the city’s map. I feel amazed that this city is able to keep up with my pace of exploring life and all the things that come with it.&lt;/p&gt;
+&lt;p&gt;As for Linkin Park, I first heard them on Radio Indigo 91.9 when I was in high school. I just bought myself a phone (a Nokia 7210 Supernova) by saving up some money relatives gave me when they visited. It came with free earphones, and I just opened the FM radio application, and the first thing I heard was Chester Bennington screaming, “In the end, it doesn’t even matter”. For the first time in my life, music made sense to me. Because until then, in a country where music is primarily made for movies, I never connected with hero introduction songs and filmy romance music, and there was little else that I was exposed to at home. But songs like Somewhere I Belong, Numb, and In The End felt like they were written exclusively for an angry, clueless, and helpless 13-year-old teenager with a troubled upbringing (me).&lt;/p&gt;
+&lt;p&gt;As the years went by, I also felt like their music evolved with me. Songs like “Roads Untraveled” came out right at the age when I started making important life choices, and the mellow-sounding album One More Light came out as I was saying goodbye to my teenage years and moving towards adulthood, letting go of the angst and finding peace and grace. With the tragedy that was Chester’s death, I lost most hope of watching them live. While I found some closure in the fact that they had seen me through my difficult teenage years and maybe the universe wanted me take it on my own from there, I did wonder about what the rest of the band must be going through. Would they continue with Linkin Park? Would they go on with other projects? Back then, it was too soon to seek answers to these questions.&lt;/p&gt;
+&lt;p&gt;Their return in 2024 was not so much of a surprise to me, as they had started releasing old unreleased tracks like Lost well before that, which was suggestive of some activity. What came as a surprise was Emily’s vocals on a new track called The Emptiness Machine. The game was back on! I heard the whole album when it came out later that year. The sound feels like a comfortable retreat to my millennial soul, away from the onslaught of social media and mostly senseless cancel culture. The title of the album, ‘From Zero’, also resonates with my personal journey of trying to put together the best of the discrete parts of my life so far as I move into my 30s.&lt;/p&gt;
+&lt;p&gt;So here’s the thing, I could have watched Linkin Park live in the USA. That was part of the plan when I travelled there in 2025. The travel plan was USA → Mexico → Peru → USA again → Home, and I was hoping to get a Linkin Park show when I went to the ‘USA Again’. They were performing in Pittsburgh, and I was visiting a friend there. But then, when I was in Mexico City, something made me change my mind. The hostel I stayed at was playing Linkin Park music almost every day on their common area vibe playlist. Now, this is not something that happens in many places. Definitely didn’t happen in the US when I was there. That’s when I realized, each country or even a city for that matter, perceives a music artist in a different way. And a live show is not just about the band, it’s also about the crowd. So, I felt like I’d ideally watch them with a crowd that perceives and vibes with them in a way that I can relate to. Mexico City felt like one of those crowds, but Linkin Park had hinted at coming to India earlier that year, so what could be better than catching them live in Bangalore? It was bold of me to assume they would come to Bangalore out of all the other Indian cities. (Hot take: Bangalore/North East are the only places in India I’m attending rock music shows).&lt;/p&gt;
+&lt;p&gt;I took a bold bet, skipped attempting watch them in the US, and hoped they would come to Bangalore. I was mildly disappointed when they announced the Mumbai show first, but I also felt like they got the low-hanging fruit first before attempting to figure out Bangalore. Bands like Coldplay have previously said they wanted to play in Bangalore but couldn’t figure out the venue. But Linkin Park is a band that has the energy of “we will figure this out somehow”. And so does Bangalore - it’s a city that knows how to figure shit out when something is really needed. And they both did. A venue popped up in Devanahalli, and they teased the show with subtly hinted billboard signs. I got a fan pit ticket.&lt;/p&gt;
+&lt;p&gt;Of course, people complained about the venue being so far away from the city in Devanahalli. But I lived there for about 18 months, and it did feel like the perfect place for a show like that. Besides, these complaining folks wouldn’t have been happy even if the venue had been any closer. I reckon they’re the folks who’d expect Linkin Park members to be delivered home in 10 minutes for a live private show after they place an order on a smartphone app. As for me, whenever I go to Devanahalli, I love the last bit of the drive after crossing the ring road near Hebbal Lake. It always feels nice to leave the city behind and move into the realm of mountains, lakes, vineyards, wide open skies, and all kinds of flying things. That’s just what I need before an experience of a lifetime like this one. And finally, while I could travel and watch them in a random city, nothing beats getting a sunset by Nandi Hills and some churmuri before a Linkin Park show.&lt;/p&gt;
+&lt;p&gt;We reached the venue and walked in around the time Bloodywood was halfway through their opening act before Linkin Park. I liked their music, but it was too energetic for that moment, for there was the fear of jumping too much and getting too tired before the Linkin Park show even started. After their performance was a break, during which they played an interesting choice of Indian music. Very indie stuff - like Hanumankind, Raghu Dixit, Farhan Akhtar. I loved that they played Lokada Kalaji by Raghu Dixit, which is based on a centuries-old Kannada song that also tells you that it doesn’t matter in the end.&lt;/p&gt;
+&lt;p&gt;The show started with a signature light beam going out into the sky, which I had seen in so many YouTube videos. I tried hard not to tell my friend about this and succeeded in keeping it a surprise for him. He was happy I did. I sang along to most of their songs, and so did most of the crowd. It was very delightful to see a good part of the crowd singing along to even their new music, so it wasn’t like people came just for nostalgia’s sake. Many friends asked which song was my favorite, and I couldn’t name one. I loved all of them, and that’s why I got a fanpit ticket. But for someone who has heard almost all their tracks and knows most of the lyrics, I was pleasantly surprised by their performance of ‘Lost’. Unlike the studio version, their live performance started on a very mellow note, with a spotlight on just Mike playing the keys and Emily singing very melodiously. And then the drums and guitar came in as they came from some other galaxy through a wormhole. It was a nice warm-up, given that this was performed right after the mid-time interval.&lt;/p&gt;
+&lt;p&gt;Lost, Live in Bengaluru (not filmed by me):&lt;/p&gt;
+&lt;iframe style=&quot;width: 100%; aspect-ratio: 16/9;&quot; src=&quot;https://www.youtube.com/embed/GqBj9SqFx4g?si=bKv6Nnet2ZmpT719&quot; title=&quot;YouTube video player&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;p&gt;Overall, I had no words to say how much I enjoyed the show. I still don’t. It was an experience of a lifetime, something to hope to tell my grandkids about. It was one of those things that makes you want to have kids and grandkids just so you can tell them about it. The only true testament of how much it stuck with me was my motorbike, on which I spent an hour trying to get out of the venue. Such a thing is not new, given Bangalore traffic, but being blissfully lost inside my head and not getting angry at the traffic - that is a novel thing. I could barely hear anybody honking or feel any frustration inching my motorbike forward as the music was still ringing in my ears. And finally, those 2 hours helped me consolidate my personalities from different ages because some music just instantly transports you back to when you first heard it. So, as they played songs from various albums, I travelled back and forth between various years between 2009 and 2026. I hope this journey will continue into the future years with the same energy!&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Meet The Trees of Bengaluru: Updated Tree Census Analysis</title>
+          <pubDate>Tue, 04 Nov 2025 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/bengaluru-tree-census-analysis/</link>
+          <guid>https://kdqed.com/blog/bengaluru-tree-census-analysis/</guid>
+          <description xml:base="https://kdqed.com/blog/bengaluru-tree-census-analysis/">&lt;p&gt;This is a follow-up to my &lt;a rel=&quot;external&quot; href=&quot;https://kdqed.com/blogs/bbmp-tree-census-analysis&quot;&gt;previous post&lt;/a&gt; analyzing the census trees in Bengaluru. There is newer data now and more importantly 5 newer corporations that have replaced BBMP to constitute the GBA (Greater Bengaluru Authority). In this post, the main goal is to classify the trees into the 5 new corporations based on GPS coordinates and repeat the previous analyses on the latest available dataset.&lt;/p&gt;
+&lt;p&gt;The dataset I used was obtained from the &lt;a rel=&quot;external&quot; href=&quot;https://data.opencity.in/dataset/bengaluru-tree-census-data/resource/bbmp-tree-census-data---july-2025&quot;&gt;OpenCity Portal&lt;/a&gt;, and it is from July 2025. This dataset consists of about 6.8 lakh trees, of which I couldn&#39;t classify about 3000 into any of the 5 corporations. I obtained the map boundaries for the 5 corporations &lt;a rel=&quot;external&quot; href=&quot;https://data.opencity.in/dataset/greater-bengaluru-authority-corporations-delimitation-2025/resource/greater-bengaluru-authority-five-corporations-map---september-2025&quot;&gt;also from OpenCity&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;All the code used in this analysis is &lt;a rel=&quot;external&quot; href=&quot;https://github.com/kdqed/bengaluru-tree-census-analysis&quot;&gt;on my GitHub&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;index&quot;&gt;Index&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;City Wide Tree Species Frequency&lt;/li&gt;
+&lt;li&gt;City Wide Tree Density&lt;/li&gt;
+&lt;li&gt;Unidentified Trees&lt;/li&gt;
+&lt;li&gt;Central Corporation&lt;/li&gt;
+&lt;li&gt;East Corporation&lt;/li&gt;
+&lt;li&gt;North Corporation&lt;/li&gt;
+&lt;li&gt;South Corporation&lt;/li&gt;
+&lt;li&gt;West Corporation&lt;/li&gt;
+&lt;li&gt;Conclusion&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;city-wide-tree-species-frequency&quot;&gt;City Wide Tree Species Frequency&lt;/h2&gt;
+&lt;p&gt;The top occuring &#39;Tree Name&#39; in the latest dataset is &#39;Others&#39; accounting for a quarter of the data. 🤷‍♂️&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;TreeName&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Count&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Percentage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Others&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;170505&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;24.9&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;128831&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;18.8&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;34842&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;5.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;27689&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Saraca Asoca (Roxb.) De Wilde&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;19007&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.8&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Ptychosperma Macarthuri Nichols&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;17863&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.6&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Markhamia Lutea (Benth.) K.Schum&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;14383&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Terminalia Catappa L&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;13824&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Other than &#39;Others&#39;, the top 7 species each represent more than 2% of the data, which looks pretty diverse. Pongamia Pinnata tops the list at 19% and while the next most frequent species covers about 5%.&lt;/p&gt;
+&lt;h2 id=&quot;city-wide-tree-density&quot;&gt;City Wide Tree Density&lt;/h2&gt;
+&lt;p&gt;The density of counted trees within the GBA bounds is shown in the below map with hexagonal bins based on &lt;a rel=&quot;external&quot; href=&quot;https://h3geo.org/&quot;&gt;Uber&#39;s H3 Indexing system&lt;/a&gt; (resolution 7).&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/blr_density_map.png&quot; alt=&quot;Bengaluru GBA Area: Density Map of Census Trees&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The counted trees account for about 962 trees per square kilometer. The corporation-wise density is in the table below:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;Corporation&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Count&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Trees Per Sq. km&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;% Unidentified&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;South&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;213982&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;1465&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;29.5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Central&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;87615&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;1125&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;16.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;West&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;165298&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;1016&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;24.9&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;North&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;131274&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;832&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;24.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;East&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;81915&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;503&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;33.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Total&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;680084&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;962&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;24.9&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;South tops the tree density followed by Central and West. North isn&#39;t bad but East could surely has room for improvement (read Trees).&lt;/p&gt;
+&lt;p&gt;With respect to identification of trees, Central seems to have done the best with least fraction of unidentified trees. Here too, East is lagging behind, with 1 in 3 trees unidentified (33.3%).&lt;/p&gt;
+&lt;h2 id=&quot;central-corporation&quot;&gt;Central Corporation&lt;/h2&gt;
+&lt;p&gt;Central shows an above average tree density at 1125 trees per sq. km. The proportion of identified trees has been the best among the 5 corporations.&lt;/p&gt;
+&lt;h3 id=&quot;tree-density-central-corporation&quot;&gt;Tree Density - Central Corporation&lt;/h3&gt;
+&lt;p&gt;The density of counted trees within the Central Corporation bounds is shown in the below map with hexagonal bins based on &lt;a rel=&quot;external&quot; href=&quot;https://h3geo.org/&quot;&gt;Uber&#39;s H3 Indexing system&lt;/a&gt; (resolution 8).&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/central_density_map.png&quot; alt=&quot;&quot; /&gt;&lt;/p&gt;
+&lt;h3 id=&quot;top-5-species-central-corporation&quot;&gt;Top 5 Species - Central Corporation&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;TreeName&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Count&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Percentage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;8653&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;9.9&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;6392&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;7.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Saraca Asoca (Roxb.) De Wilde&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;5370&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;6.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Markhamia Lutea (Benth.) K.Schum&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4530&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;5.2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;3450&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;3.9&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Central shows a well distributed frequency of species with no single species exceeding 10%.&lt;/p&gt;
+&lt;h2 id=&quot;east-corporation&quot;&gt;East Corporation&lt;/h2&gt;
+&lt;p&gt;East shows the least tree density at 503 trees per sq. km. (the city-wide average is 962). It also has the highest percentage of unidentified trees (33.3%).&lt;/p&gt;
+&lt;h3 id=&quot;tree-density-east-corporation&quot;&gt;Tree Density - East Corporation&lt;/h3&gt;
+&lt;p&gt;The density of counted trees within the East Corporation bounds is shown in the below map with hexagonal bins based on &lt;a rel=&quot;external&quot; href=&quot;https://h3geo.org/&quot;&gt;Uber&#39;s H3 Indexing system&lt;/a&gt; (resolution 8).&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/east_density_map.png&quot; alt=&quot;&quot; /&gt;&lt;/p&gt;
+&lt;h3 id=&quot;top-5-species-east-corporation&quot;&gt;Top 5 Species - East Corporation&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;TreeName&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Count&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Percentage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;11782&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;14.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;5239&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;6.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4643&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;5.7&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Markhamia Lutea (Benth.) K.Schum&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2220&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.7&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Thespesia Populnea&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2095&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.6&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Of the top 5 species, Pongamia alone accounts for 14.4% of the trees, which is roughly 1 in 7.&lt;/p&gt;
+&lt;h2 id=&quot;north-corporation&quot;&gt;North Corporation&lt;/h2&gt;
+&lt;p&gt;North does moderately well compared to the city-wide averages in terms of tree density and tree identification. The tree density is 832 trees per sq. km., which is somewhat below the city-wide average of 962. Roughly in 1 in 4 trees haven&#39;t been identified (24.3 %).&lt;/p&gt;
+&lt;h3 id=&quot;tree-density-north-corporation&quot;&gt;Tree Density - North Corporation&lt;/h3&gt;
+&lt;p&gt;The density of counted trees within the North Corporation bounds is shown in the below map with hexagonal bins based on &lt;a rel=&quot;external&quot; href=&quot;https://h3geo.org/&quot;&gt;Uber&#39;s H3 Indexing system&lt;/a&gt; (resolution 8).&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/north_density_map.png&quot; alt=&quot;&quot; /&gt;&lt;/p&gt;
+&lt;h3 id=&quot;top-5-species-north-corporation&quot;&gt;Top 5 Species - North Corporation&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;TreeName&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Count&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Percentage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;31963&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;24.3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;9262&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;7.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;9245&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;7&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Markhamia Lutea (Benth.) K.Schum&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4165&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;3.2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Syzygium Cumini (L.) Skeels&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;3654&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.8&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Of the top 5 species, Pongamia accounts for roughly 1 in 4 trees. The distribution looks less diverse compared to other corporations.&lt;/p&gt;
+&lt;h2 id=&quot;south-corporation&quot;&gt;South Corporation&lt;/h2&gt;
+&lt;p&gt;South the tops the chart for tree density with 1465 trees per sq. km. compared to the city wide average of 965. However, it could do better with identifying the trees being counted, with 29.5% of the counted trees not having a species name.&lt;/p&gt;
+&lt;h3 id=&quot;tree-density-south-corporation&quot;&gt;Tree Density - South Corporation&lt;/h3&gt;
+&lt;p&gt;The density of counted trees within the South Corporation bounds is shown in the below map with hexagonal bins based on &lt;a rel=&quot;external&quot; href=&quot;https://h3geo.org/&quot;&gt;Uber&#39;s H3 Indexing system&lt;/a&gt; (resolution 8).&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/south_density_map.png&quot; alt=&quot;&quot; /&gt;&lt;/p&gt;
+&lt;h3 id=&quot;top-5-species-south-corporation&quot;&gt;Top 5 Species - South Corporation&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;TreeName&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Count&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Percentage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;41086&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;19.2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Ptychosperma Macarthuri Nichols&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;10206&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4.8&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;7268&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;3.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;6573&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;3.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Saraca Asoca (Roxb.) De Wilde&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;6132&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.9&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Of the top 5 species, Pongamia accounts for roughly 1 in 5 trees. South could work on having a more diverse distribution of trees.&lt;/p&gt;
+&lt;h2 id=&quot;west-corporation&quot;&gt;West Corporation&lt;/h2&gt;
+&lt;p&gt;West Corporation is the closest to the city-wide average both in terms of tree density (1016 trees per sq. km.) as well as percentage of unidentified trees (24.9 %).&lt;/p&gt;
+&lt;h3 id=&quot;tree-density-west-corporation&quot;&gt;Tree Density - West Corporation&lt;/h3&gt;
+&lt;p&gt;The density of counted trees within the West Corporation bounds is shown in the below map with hexagonal bins based on &lt;a rel=&quot;external&quot; href=&quot;https://h3geo.org/&quot;&gt;Uber&#39;s H3 Indexing system&lt;/a&gt; (resolution 8).&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://raw.githubusercontent.com/kdqed/bengaluru-tree-census-analysis/refs/heads/main/results/west_density_map.png&quot; alt=&quot;&quot; /&gt;&lt;/p&gt;
+&lt;h3 id=&quot;top-5-species-west-corporation&quot;&gt;Top 5 Species - West Corporation&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: left&quot;&gt;TreeName&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Count&lt;/th&gt;&lt;th style=&quot;text-align: right&quot;&gt;Percentage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;34960&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;21.1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;7320&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4.4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Wrightia Tinctoria (Roxb.) R. Br&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;5763&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;3.5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Ptychosperma Macarthuri Nichols&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4619&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.8&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: left&quot;&gt;Acacia Auriculiformis Cunn. Ex Benth&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;4573&lt;/td&gt;&lt;td style=&quot;text-align: right&quot;&gt;2.8&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Similar to South, Pongamia accounts for roughly 1 in 5 trees. West could also work on having a more diverse distribution of trees.&lt;/p&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;With the currently available data, it seems South, West, and Central would be the best corporations to live in if you&#39;re looking for tree cover. North could use some more trees and East needs a lot more trees!&lt;/p&gt;
+&lt;p&gt;In terms of the census going forward, we aren&#39;t really sure how the new corporations would handle each of their jurisdictions, but all corporations could do better with identifying all the counted species.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Creating PostgreSQL DB for Python Or Other Backend Apps</title>
+          <pubDate>Sat, 18 Oct 2025 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/creating-postgres-db-for-backend-apps/</link>
+          <guid>https://kdqed.com/blog/creating-postgres-db-for-backend-apps/</guid>
+          <description xml:base="https://kdqed.com/blog/creating-postgres-db-for-backend-apps/">&lt;p&gt;I&#39;ve been trying to catch onto the &quot;use PostgreSQL for everything&quot; trend. So here&#39;s a personal reference note on how to create a new database along with a user, assign the necessary persmissions, and link it up to your app.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Step 1:&lt;/strong&gt; Run &lt;code&gt;psql&lt;/code&gt; as the &lt;code&gt;postgres&lt;/code&gt; user&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;$ sudo -u postgres psql
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Step 2:&lt;/strong&gt; Create Database&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;postgres=# CREATE DATABASE yourDB;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Step 3:&lt;/strong&gt; Create A User With Password&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;postgres=# CREATE USER yourUserName WITH ENCRYPTED PASSWORD &amp;#39;yourPassword&amp;#39;;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Step 4:&lt;/strong&gt;  Give User Privileges On Database&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;postgres=# GRANT ALL PRIVILEGES ON DATABASE yourDB TO yourUserName;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Step 5:&lt;/strong&gt; Give User Schema Privileges&lt;/p&gt;
+&lt;p&gt;One extra step to let your app create tables, columns, etc.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;postgres=# \c yourDB;
+yourDB=# GRANT ALL ON SCHEMA public TO yourUserName;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;strong&gt;Step 6:&lt;/strong&gt; Use the URL:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;postgresql://yourUserName:yourPassword@localhost/yourDB
+&lt;/code&gt;&lt;/pre&gt;
+</description>
+      </item>
+      <item>
+          <title>Setup Flutter &amp; Android SDK Without Android Studio On Linux</title>
+          <pubDate>Fri, 03 Oct 2025 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/flutter-without-android-studio-linux/</link>
+          <guid>https://kdqed.com/blog/flutter-without-android-studio-linux/</guid>
+          <description xml:base="https://kdqed.com/blog/flutter-without-android-studio-linux/">&lt;p&gt;Android Studio is such a resource hog! Plus, I&#39;m not a fan of IDEs, I like a minimal editor (check out &lt;a rel=&quot;external&quot; href=&quot;https://lite-xl.com/&quot;&gt;Lite XL&lt;/a&gt;) and prefer to use the command line as much as I can. Setting up Android SDK and Flutter without Android Studio has always been a pain and not much documentation is provided by Google in this regard. So I&#39;m documenting the latest process I followed in this blog.&lt;/p&gt;
+&lt;p&gt;I&#39;m currently on a Debian 13 system, and I typically use Flutter to make Android apps. I don&#39;t run emulators, I rather test the app as a Linux dekstop app, and finally build for the Android platform. This makes the whole process resource efficient, and increases my iteration speed. So the instructions below will have you set up for building Linux and Android apps with Flutter.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;NOTE:&lt;/strong&gt; This works as of October 2025&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;1-for-linux-desktop&quot;&gt;1. For Linux Desktop&lt;/h2&gt;
+&lt;h3 id=&quot;1-1-install-basic-dependencies&quot;&gt;1.1. Install Basic Dependencies&lt;/h3&gt;
+&lt;p&gt;Get the dependecies from the &lt;a rel=&quot;external&quot; href=&quot;https://docs.flutter.dev/install/manual&quot;&gt;Flutter docs&lt;/a&gt; and install them&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ sudo apt install curl git unzip xz-utils zip libglu1-mesa
+$ sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;1-2-install-mesa-utils-ensure-glxinfo-and-glxgears-are-working&quot;&gt;1.2. Install Mesa Utils, Ensure &lt;code&gt;glxinfo&lt;/code&gt; And &lt;code&gt;glxgears&lt;/code&gt; Are Working&lt;/h3&gt;
+&lt;p&gt;Necessary if you&#39;re using a barebones window manager like i3 or Openbox (like I do).&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ sudo apt install mesa-utils
+
+$ glxinfo -B
+name of display: :0
+display: :0  screen: 0
+direct rendering: Yes
+Extended renderer info (GLX_MESA_query_renderer):
+    Vendor: Intel (0x8086)
+    Device: Mesa Intel(R) HD Graphics 4400 (HSW GT2) (0xa16)
+
+$ glxgears
+// should show a window with 3 rotating gears in red, green, and blue colors.
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;2-install-flutter-sdk&quot;&gt;2. Install Flutter SDK&lt;/h2&gt;
+&lt;p&gt;Check the latest version on the Flutter site and run the following to install Flutter:&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ export LATEST_FLUTTER_VERSION=3.35.5-stable
+$ wget &amp;quot;https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${LATEST_FLUTTER_VERSION}.tar.xz&amp;quot;
+$ tar -xvf &amp;quot;flutter_linux_${LATEST_FLUTTER_VERSION}.tar.xz&amp;quot;
+$ mv flutter ~/.flutter-sdk
+$ echo &amp;#39;export PATH=$HOME/.flutter-sdk/bin:$PATH&amp;#39; &amp;gt;&amp;gt; ~/.bashrc
+$ source ~/.bashrc
+$ rm &amp;quot;flutter_linux_${LATEST_FLUTTER_VERSION}.tar.xz&amp;quot;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ensure it&#39;s installed and added to PATH:&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ flutter doctor -v
+[✓] Flutter (Channel stable, 3.35.5, on Debian GNU/Linux 13 (trixie) 6.12.48+deb13-amd64, locale en_IN) [48ms]
+    • Flutter version 3.35.5 on channel stable at /home/kd/.flutter-sdk
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision ac4e799d23 (6 days ago), 2025-09-26 12:05:09 -0700
+    • Engine revision d3d45dcf25
+    • Dart version 3.9.2
+    • DevTools version 2.48.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-lldb-debugging
+...
+[✓] Linux toolchain - develop for Linux desktop [1,035ms]
+    • Debian clang version 19.1.7 (3+b1)
+    • cmake version 3.31.6
+    • ninja version 1.13.0.git.kitware.jobserver-pipe-1
+    • pkg-config version 1.8.1
+    • OpenGL core renderer: Mesa Intel(R) HD Graphics 4400 (HSW GT2) (X11)
+    • OpenGL core version: 4.6 (Core Profile) Mesa 25.0.7-2 (X11)
+    • OpenGL core shading language version: 4.60 (X11)
+    • OpenGL ES renderer: Mesa Intel(R) HD Graphics 4400 (HSW GT2) (X11)
+    • OpenGL ES version: OpenGL ES 3.2 Mesa 25.0.7-2 (X11)
+    • OpenGL ES shading language version: OpenGL ES GLSL ES 3.20 (X11)
+    • GL_EXT_framebuffer_blit: yes (X11)
+    • GL_EXT_texture_format_BGRA8888: yes (X11)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;3-test-linux-app&quot;&gt;3. Test Linux App&lt;/h2&gt;
+&lt;p&gt;Run the example app on Linux and make sure you see it running:&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ flutter create linux_test_app
+$ cd linux_test_app
+$ flutter run
+// Sample App Runs
+
+$ cd ..
+$ rm -rf linux_test_app
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;4-download-and-setup-android-sdk&quot;&gt;4. Download And Setup Android SDK&lt;/h2&gt;
+&lt;h3 id=&quot;4-1-install-java-dependencies&quot;&gt;4.1. Install Java Dependencies&lt;/h3&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ sudo apt install openjdk-17-jdk openjdk-17-jre
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;4-2-download-and-setup-android-sdk-command-line-tools&quot;&gt;4.2. Download And Setup Android SDK Command Line Tools&lt;/h3&gt;
+&lt;p&gt;Replace XXXXXXXX with the identifier from the Studio webpage&#39;s Command Line Tools section: &lt;a rel=&quot;external&quot; href=&quot;https://developer.android.com/studio#command-tools&quot;&gt;https://developer.android.com/studio#command-tools&lt;/a&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ wget https://dl.google.com/android/repository/commandlinetools-linux-XXXXXXXX_latest.zip
+$ unzip commandlinetools-linux-XXXXXXXX_latest.zip -d ~/.android-sdk
+$ rm commandlinetools-linux-XXXXXXXX_latest.zip
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It&#39;s necessary to move some things around:&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ cd ~/.android-sdk
+$ mv cmdline-tools latest
+$ mkdir cmdline-tools
+$ mv latest cmdline-tools/ 
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add some variables to &lt;code&gt;~/.bashrc&lt;/code&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ echo &amp;#39;export ANDROID_HOME=$HOME/.android-sdk&amp;#39; &amp;gt;&amp;gt; ~/.bashrc
+$ echo &amp;#39;export ANDROID_USER_HOME=$HOME/.android&amp;#39; &amp;gt;&amp;gt; ~/.bashrc
+$ echo &amp;#39;export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH&amp;#39; &amp;gt;&amp;gt; ~/.bashrc
+$ source ~/.bashrc
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;4-3-install-setup-build-tools&quot;&gt;4.3. Install &amp;amp; Setup Build Tools&lt;/h3&gt;
+&lt;p&gt;Get latest required version from &lt;a rel=&quot;external&quot; href=&quot;https://docs.flutter.dev/platform-integration/android/setup&quot;&gt;https://docs.flutter.dev/platform-integration/android/setup&lt;/a&gt;. Then get the exact version code using &lt;code&gt;sdkmanager&lt;/code&gt;:&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ sdkmanager --list | grep &amp;#39;build-tools.*36&amp;#39;
+build-tools;36.0.0      | 36.0.0      | Android SDK Build-Tools 36                                            
+build-tools;36.0.0-rc1  | 36.0.0 rc1  | Android SDK Build-Tools 36-rc1                                        
+build-tools;36.0.0-rc3  | 36.0.0 rc3  | Android SDK Build-Tools 36-rc3                                        
+build-tools;36.0.0-rc4  | 36.0.0 rc4  | Android SDK Build-Tools 36-rc4                                        
+build-tools;36.0.0-rc5  | 36.0.0 rc5  | Android SDK Build-Tools 36-rc5                                        
+build-tools;36.1.0      | 36.1.0      | Android SDK Build-Tools 36.1                                          
+build-tools;36.1.0-rc1  | 36.1.0 rc1  | Android SDK Build-Tools 36.1-rc1 
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;I&#39;d say install the latest version that is not an &lt;code&gt;rc&lt;/code&gt;.&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ sdkmanager --install &amp;#39;build-tools;36.1.0&amp;#39;
+$ echo &amp;#39;export PATH=$ANDROID_HOME/build-tools/36.1.0:$PATH&amp;#39; &amp;gt;&amp;gt; ~/.bashrc
+$ source ~/.bashrc
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;4-4-install-setup-platform-tools&quot;&gt;4.4. Install &amp;amp; Setup Platform Tools&lt;/h3&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ sdkmanager --install platform-tools
+$ echo &amp;#39;export PATH=$ANDROID_HOME/platform-tools:$PATH&amp;#39; &amp;gt;&amp;gt; ~/.bashrc
+$ source ~/.bashrc
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;4-5-install-a-platform&quot;&gt;4.5. Install A Platform&lt;/h3&gt;
+&lt;p&gt;Get latest recommended version from &lt;a rel=&quot;external&quot; href=&quot;https://docs.flutter.dev/platform-integration/android/setup&quot;&gt;https://docs.flutter.dev/platform-integration/android/setup&lt;/a&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ sdkmanager --install &amp;#39;platforms;android-36&amp;#39;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;4-6-accept-licenses&quot;&gt;4.6. Accept Licenses&lt;/h3&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ flutter doctor --android-licenses
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;4-7-run-flutter-doctor&quot;&gt;4.7. Run Flutter Doctor&lt;/h3&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;$ flutter doctor -v
+...
+[✓] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [3.1s]
+    • Android SDK at /home/kd/.android-sdk
+    • Emulator version unknown
+    • Platform android-36, build-tools 36.1.0
+    • ANDROID_HOME = /home/kd/.android-sdk
+    • Java binary at: /usr/bin/java
+      This JDK was found in the system PATH.
+      To manually set the JDK path, use: `flutter config --jdk-dir=&amp;quot;path/to/jdk&amp;quot;`.
+    • Java version OpenJDK Runtime Environment (build 17.0.17-ea+8-Debian-1)
+    • All Android licenses accepted.
+...
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3 id=&quot;4-8-some-gradle-shenanigans&quot;&gt;4.8. Some Gradle Shenanigans&lt;/h3&gt;
+&lt;p&gt;The first &lt;code&gt;flutter run&lt;/code&gt; after connecting an Android device will take almost 30 minutes; for downloading Gradle and other Java stuff. To see what&#39;s happening, run it in verbose mode:&lt;/p&gt;
+&lt;pre&gt;&lt;code data-lang=&quot;bash&quot;&gt;flutter run -v
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;5-conclusion&quot;&gt;5. Conclusion&lt;/h2&gt;
+&lt;p&gt;Hopefully everything worked as expected! I will try to keep updating this guide everytime I have to setup afresh.&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Introducing Zaturn: Data Analysis With Vibes</title>
+          <pubDate>Fri, 09 May 2025 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/introducing-zaturn/</link>
+          <guid>https://kdqed.com/blog/introducing-zaturn/</guid>
+          <description xml:base="https://kdqed.com/blog/introducing-zaturn/">&lt;p&gt;The concept of vibe coding (using AI to generate code) has been doing the rounds online lately. I gave it a try but, to be honest, I wasn&#39;t happy with the output. The first problem is hallucination: AI uses libraries that don&#39;t even exist and generates hundreds of lines of code using those libraries. It all looks neat until you run it. Second, the code is very verbose and lengthy, often including features I didn&#39;t ask for. As a human owning the generated code, it would be me who has to understand, review, maintain, and update the code, and be responsible for its actions. Every line of code is a liability and only the useful functionalities are assets. And it is very important to consciously avoid tech debt from day zero. While all of this is completely achievable with AI, it takes time. For someone who knows programming and sees it as a language to instruct a computer, hiring an AI translator feels redundant.&lt;/p&gt;
+&lt;p&gt;However, I did not notice one use-case for vibe coding where I&#39;d liberally use it: small scripts that will be used one time, with immediate output. In these cases, the verbosity or elegance of the code does not matter. The code just needs to work, and if it doesn&#39;t I will know immediately and ask AI to rewrite it. Now, what are these use-cases? Scraping, resizing my photos, writing SQL queries to work with data, data visualizations and so on.&lt;/p&gt;
+&lt;p&gt;At this point, I was also tinkering the concept of MCP Servers. They&#39;re like plugins to your AI chatbots, i.e., a set of tools AI can use on your behalf. For example, there is a WhatsApp MCP and now you can ask Claude to reply to your ex, if you don&#39;t want to. And for those like me who passionately hate the graphical user interfaces of popular consumer services like Instagram or Google Maps, a chat based interface opens up so many possibilities.&lt;/p&gt;
+&lt;p&gt;With data, I&#39;ve used tools like Metabase which allow linking multiple data sources to instantly view some tables and charts from the data sources. But what if I could link multiple data sources to an AI chatbot and just have the AI talk to my data? With MCP, this was simple. I made an MCP called &lt;a rel=&quot;external&quot; href=&quot;https://github.com/kdqed/zaturn&quot;&gt;Zaturn&lt;/a&gt; which essentially equips the AI with the following tools:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;View linked data sources and the table structures in them&lt;/li&gt;
+&lt;li&gt;Run SQL queries on these sources&lt;/li&gt;
+&lt;li&gt;Make visualizations with the query results&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Now, AI can just use these tools to explore your dataset. Anybody can analyze their data with just vibes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Who is my most valuable customer?&lt;/li&gt;
+&lt;li&gt;Why are my users churning?&lt;/li&gt;
+&lt;li&gt;In Bangalore, what time of the day is it most likely to rain in June?&lt;/li&gt;
+&lt;li&gt;Visualize the correlation between strength and legendary status in the Pokemon dataset.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Chatbots with Zaturn will take these kind of questions, use SQL to get answers from the linked datasets, and give you answers with numbers and plots. The possibilities are now limited only by the data you can procure. Here&#39;s a brief video demo:&lt;/p&gt;
+&lt;iframe width=&quot;560&quot; height=&quot;315&quot; src=&quot;https://www.youtube.com/embed/au2uBfrqlec?si=7uko6SdLVX0Y9_iN&quot; title=&quot;YouTube video player&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;p&gt;What next?&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;More data sources&lt;/li&gt;
+&lt;li&gt;More visualizations&lt;/li&gt;
+&lt;li&gt;Native UI for Zaturn&lt;/li&gt;
+&lt;li&gt;Predictive analysis&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://github.com/zaturn/kdqed&quot;&gt;Try Zaturn Today&lt;/a&gt;&lt;/p&gt;
+</description>
+      </item>
+      <item>
+          <title>Meet The Trees of Bengaluru: BBMP Tree Census Data Analysis</title>
+          <pubDate>Wed, 22 Jan 2025 00:00:00 +0000</pubDate>
+          <author>Karthik Devan</author>
+          <link>https://kdqed.com/blog/bbmp-tree-census-analysis/</link>
+          <guid>https://kdqed.com/blog/bbmp-tree-census-analysis/</guid>
+          <description xml:base="https://kdqed.com/blog/bbmp-tree-census-analysis/">&lt;p&gt;Bengaluru loves its trees! India hasn’t had its human population census in 14 years now, but here&#39;s our city, doing a tree census. The priorities are clear. I was born and (mostly) live here, and needless to say, these trees are a huge part of my life. Obviously, I wanted to get my hands on this data and see what it says.&lt;/p&gt;
+&lt;p&gt;A &lt;a rel=&quot;external&quot; href=&quot;https://bangaloremirror.indiatimes.com/bangalore/civic/citizens-can-now-shape-bengalurus-tree-census/articleshow/115576717.cms&quot;&gt;Bangalore Mirror article from November 2024&lt;/a&gt; says that the census data for about 3 lakh trees is accessible at a certain Tree Census Dashboard at the URL &lt;a rel=&quot;external&quot; href=&quot;https://kgis.ksrsac.in/test/&quot;&gt;https://kgis.ksrsac.in/test/&lt;/a&gt;. As expected, the URL presented me with a login gate, and I could not access the data. However, the data was accessible on the &lt;a rel=&quot;external&quot; href=&quot;https://data.opencity.in/dataset/bengaluru-tree-census-data&quot;&gt;OpenCity Urban Data Portal&lt;/a&gt;. I downloaded this dataset and ran some exploratory data analyses on it. The data consists of 2,86,780 trees with the species name, zone name, ward number, and geographical coordinates of each tree. As per the news article above, this data is only partial, and more than 15 lakh trees are yet to be counted.&lt;/p&gt;
+&lt;p&gt;I’m presenting my findings below.&lt;/p&gt;
+&lt;h2 id=&quot;index&quot;&gt;Index&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;City-Wide Tree Density&lt;/li&gt;
+&lt;li&gt;Zone-Wise Tree Distribution&lt;/li&gt;
+&lt;li&gt;Tree Species Distribution&lt;/li&gt;
+&lt;li&gt;Popular Trees By Zone&lt;/li&gt;
+&lt;li&gt;Unidentified Trees&lt;/li&gt;
+&lt;li&gt;Conclusion&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;city-wide-tree-density&quot;&gt;City-Wide Tree Density&lt;/h2&gt;
+&lt;p&gt;I divided the city map into small hexagonal bins using &lt;a rel=&quot;external&quot; href=&quot;https://h3geo.org/&quot;&gt;Uber’s H3 grid system&lt;/a&gt;. Using the geographical coordinates of each tree, I counted how many trees fell into each bin. The result is a heatmap of surveyed tree coverage in the city:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/assets/posts/bbmp-tree-census-analysis/density_map.png&quot; alt=&quot;BBMP Tree Census Density Map&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Trees in the data are not evenly distributed across the city. They rather appear in small clusters, suggesting that the survey may be ongoing area-wise. This map does not seem to represent the green cover distribution in Bengaluru yet.&lt;/p&gt;
+&lt;h2 id=&quot;zone-wise-tree-distribution&quot;&gt;Zone-Wise Tree Distribution&lt;/h2&gt;
+&lt;p&gt;The next thing I explored was how the surveyed trees were spread out across the zones. BBMP has 8 zones, namely East, West, South, Rajarajeshwari Nagar, Mahadevapura, Bommanahalli, Yelahanka, and Dasarahalli.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;NOTE: There were no data points from Dasarahalli in this dataset.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;By counting the number of trees in each zone and dividing it by the sq. km. area of that zone, I was able to compute the tree density for the zones. This is shown below, as a map and in a table.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/assets/posts/bbmp-tree-census-analysis/zonewise_density_map.png&quot; alt=&quot;BBMP Tree Census Zone-Wise Density Map&quot; /&gt;&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Zone&lt;/th&gt;&lt;th&gt;Total Surveyed Trees&lt;/th&gt;&lt;th&gt;Trees Per Sq. km&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;South&lt;/td&gt;&lt;td&gt;58652&lt;/td&gt;&lt;td&gt;961&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rajarajeshwari Nagar&lt;/td&gt;&lt;td&gt;90205&lt;/td&gt;&lt;td&gt;779&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Bommanahalli&lt;/td&gt;&lt;td&gt;50096&lt;/td&gt;&lt;td&gt;513&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;East&lt;/td&gt;&lt;td&gt;29803&lt;/td&gt;&lt;td&gt;325&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;West&lt;/td&gt;&lt;td&gt;13581&lt;/td&gt;&lt;td&gt;272&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mahadevapura&lt;/td&gt;&lt;td&gt;33936&lt;/td&gt;&lt;td&gt;198&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Yelahanka&lt;/td&gt;&lt;td&gt;10507&lt;/td&gt;&lt;td&gt;106&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Dasarahalli&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;As of now, South and Rajarajeshwari Nagar zones are leading the tree density table, while Yelahanka has the least number of trees per sq. km.&lt;/p&gt;
+&lt;h2 id=&quot;tree-species-distribution&quot;&gt;Tree Species Distribution&lt;/h2&gt;
+&lt;p&gt;The data also had a ‘TreeName’ column with the scientific name of each tree. This led me to analyze the diversity of tree species.&lt;/p&gt;
+&lt;p&gt;The data had mentions of 233 different species of trees, excluding the trees labeled as ‘Others’, which I refer to as ‘unidentified trees’ and discuss in a later section. Unidenfitied trees accounted for 14% of the total. The full list of trees is available &lt;a rel=&quot;external&quot; href=&quot;https://github.com/kdqed/bbmp-tree-census-analysis/blob/main/results/tree_name_count.md&quot;&gt;here&lt;/a&gt;. The most common trees (greater than 1% of total) are shown in the table below:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Tree Name&lt;/th&gt;&lt;th&gt;Common Name&lt;/th&gt;&lt;th&gt;Count&lt;/th&gt;&lt;th&gt;Percentage&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;68982&lt;/td&gt;&lt;td&gt;24%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Others&lt;/td&gt;&lt;td&gt;-&lt;/td&gt;&lt;td&gt;39565&lt;/td&gt;&lt;td&gt;14%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td&gt;American Mahogany&lt;/td&gt;&lt;td&gt;16313&lt;/td&gt;&lt;td&gt;6%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td&gt;Rosy Trumpet&lt;/td&gt;&lt;td&gt;9690&lt;/td&gt;&lt;td&gt;3%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Saraca Asoca (Roxb.) De Wilde&lt;/td&gt;&lt;td&gt;Ashoka Tree&lt;/td&gt;&lt;td&gt;8523&lt;/td&gt;&lt;td&gt;3%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cocos Nucifera L.&lt;/td&gt;&lt;td&gt;Coconut Tree&lt;/td&gt;&lt;td&gt;6597&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Peltophorum Pterocarpum (Dc.) Back. Ex K. Heyne&lt;/td&gt;&lt;td&gt;Yellow Flame Tree&lt;/td&gt;&lt;td&gt;6232&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Markhamia Lutea (Benth.) K.Schum&lt;/td&gt;&lt;td&gt;Nile Trumpet&lt;/td&gt;&lt;td&gt;6099&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Terminalia Catappa L&lt;/td&gt;&lt;td&gt;Indian Almond&lt;/td&gt;&lt;td&gt;6052&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Wrightia Tinctoria (Roxb.) R. Br&lt;/td&gt;&lt;td&gt;Pala Indigo&lt;/td&gt;&lt;td&gt;5967&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Samanea Saman (Jacq.) Merr.&lt;/td&gt;&lt;td&gt;Rain Tree&lt;/td&gt;&lt;td&gt;5828&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Acacia Auriculiformis Cunn. Ex Benth&lt;/td&gt;&lt;td&gt;Earleaf Acacia&lt;/td&gt;&lt;td&gt;4865&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roystonea Regia (H.B.K) O. F. Cook&lt;/td&gt;&lt;td&gt;Royal Palm&lt;/td&gt;&lt;td&gt;4013&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mangifera Indica L.&lt;/td&gt;&lt;td&gt;Mango Tree&lt;/td&gt;&lt;td&gt;3972&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ficus Benghalensis L.&lt;/td&gt;&lt;td&gt;Banyan Tree&lt;/td&gt;&lt;td&gt;3907&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Azadirachta Indica A. Juss.&lt;/td&gt;&lt;td&gt;Neem / Margosa&lt;/td&gt;&lt;td&gt;3896&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Ptychosperma Macarthuri Nichols&lt;/td&gt;&lt;td&gt;Macarthur Palm&lt;/td&gt;&lt;td&gt;3865&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Delonix Regia (Bojer Ex Hook.) Raf.&lt;/td&gt;&lt;td&gt;Flame Tree&lt;/td&gt;&lt;td&gt;3718&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Eucalyptus Tereticornis Sm.&lt;/td&gt;&lt;td&gt;Nilgiri Tree&lt;/td&gt;&lt;td&gt;3582&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Hydristele Wendlandiana (C. Moore &amp;amp; F. Muell.) H. Wendl. &amp;amp; Drude&lt;/td&gt;&lt;td&gt;Wendland’s Palm&lt;/td&gt;&lt;td&gt;3579&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Spathodea Campanulata P. Beauv&lt;/td&gt;&lt;td&gt;African Tulip Tree&lt;/td&gt;&lt;td&gt;3354&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Syzygium Cumini (L.) Skeels&lt;/td&gt;&lt;td&gt;Jamun Tree&lt;/td&gt;&lt;td&gt;3322&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Grevillea Robusta Cunn. Ex R. Br.&lt;/td&gt;&lt;td&gt;Silver Oak&lt;/td&gt;&lt;td&gt;3303&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Thespesia Populnea&lt;/td&gt;&lt;td&gt;Indian Tulip&lt;/td&gt;&lt;td&gt;2963&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Millingtonia Hortensis L.F&lt;/td&gt;&lt;td&gt;Indian Cork Tree&lt;/td&gt;&lt;td&gt;2887&lt;/td&gt;&lt;td&gt;1%&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;Pongamia pinnata&lt;/em&gt; (Honge) single-handedly accounts for about a quarter of the data. No other tree species is above 6% of the total. &lt;a rel=&quot;external&quot; href=&quot;https://opencity.in/explainer/explainer-bengaluru-tree-census-data/&quot;&gt;Opencity has a similar analysis&lt;/a&gt;, and they say this is a pretty diverse distribution.&lt;/p&gt;
+&lt;h2 id=&quot;popluar-trees-by-zone&quot;&gt;Popluar Trees By Zone&lt;/h2&gt;
+&lt;p&gt;Combining the above two analyses, I looked at which are the most popular trees in each zone. The top 3 trees in each zone are shown below:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Zone&lt;/th&gt;&lt;th&gt;TreeName&lt;/th&gt;&lt;th&gt;Common Name&lt;/th&gt;&lt;th&gt;Count&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Bommanahalli&lt;/td&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;16877&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td&gt;Rosy Trumpet&lt;/td&gt;&lt;td&gt;2588&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td&gt;American Mahogany&lt;/td&gt;&lt;td&gt;2375&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;East&lt;/td&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;3884&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Markhamia Lutea (Benth.) K.Schum&lt;/td&gt;&lt;td&gt;Nile Trumpet&lt;/td&gt;&lt;td&gt;3639&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td&gt;American Mahogany&lt;/td&gt;&lt;td&gt;2444&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mahadevapura&lt;/td&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;4501&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Tabebuia Rosea (Bertol) Dc.&lt;/td&gt;&lt;td&gt;Rosy Trumpet&lt;/td&gt;&lt;td&gt;1706&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Markhamia Lutea (Benth.) K.Schum&lt;/td&gt;&lt;td&gt;Nile Trumpet&lt;/td&gt;&lt;td&gt;1412&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rajarajeshwari Nagar&lt;/td&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;33877&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Wrightia Tinctoria (Roxb.) R. Br&lt;/td&gt;&lt;td&gt;Pala Indigo&lt;/td&gt;&lt;td&gt;5471&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Acacia Auriculiformis Cunn. Ex Benth&lt;/td&gt;&lt;td&gt;Earleaf Acacia&lt;/td&gt;&lt;td&gt;4446&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;South&lt;/td&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;7182&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td&gt;American Mahogany&lt;/td&gt;&lt;td&gt;4662&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Ptychosperma Macarthuri Nichols&lt;/td&gt;&lt;td&gt;Macarthur Palm&lt;/td&gt;&lt;td&gt;3302&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;West&lt;/td&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;2114&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Swietenia Mahagoni (L.) Jacq.&lt;/td&gt;&lt;td&gt;American Mahogany&lt;/td&gt;&lt;td&gt;1614&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Saraca Asoca (Roxb.) De Wilde&lt;/td&gt;&lt;td&gt;Ashoka Tree&lt;/td&gt;&lt;td&gt;1142&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Yelahanka&lt;/td&gt;&lt;td&gt;Acacia Nilotica (L.) Del. Subsp. Indica (Benth.) Brenan&lt;/td&gt;&lt;td&gt;Babul / Gum Arabic Tree&lt;/td&gt;&lt;td&gt;1060&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Pongamia Pinnata (L.) Pierre&lt;/td&gt;&lt;td&gt;Honge&lt;/td&gt;&lt;td&gt;547&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Roystonea Regia (H.B.K) O. F. Cook&lt;/td&gt;&lt;td&gt;Royal Palm&lt;/td&gt;&lt;td&gt;299&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;Pongamia pinnata&lt;/em&gt; tops in each zone, except Yelahanka, where it is &lt;em&gt;Acacia nilotica&lt;/em&gt; (Babul/Gum Arabic Tree). It is well adapted to dry weather, and this could be a possible explanation of its popularity in Yelahanka.&lt;/p&gt;
+&lt;h2 id=&quot;unidentified-trees&quot;&gt;Unidentified Trees&lt;/h2&gt;
+&lt;p&gt;Around 14% of the trees in the dataset were labeled as &#39;Others’ and it is not yet known whether the species names for these trees will be made available. To dig deeper, I determined the zone-wise distribution of unidentified trees, shown below:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Zone&lt;/th&gt;&lt;th&gt;Unidentified Trees&lt;/th&gt;&lt;th&gt;% Unidentified&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Yelahanka&lt;/td&gt;&lt;td&gt;7545&lt;/td&gt;&lt;td&gt;72%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mahadevapura&lt;/td&gt;&lt;td&gt;10380&lt;/td&gt;&lt;td&gt;31%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Bommanahalli&lt;/td&gt;&lt;td&gt;9820&lt;/td&gt;&lt;td&gt;20%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Rajarajeshwari Nagar&lt;/td&gt;&lt;td&gt;6701&lt;/td&gt;&lt;td&gt;7%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;South&lt;/td&gt;&lt;td&gt;3716&lt;/td&gt;&lt;td&gt;6%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;West&lt;/td&gt;&lt;td&gt;517&lt;/td&gt;&lt;td&gt;4%&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;East&lt;/td&gt;&lt;td&gt;886&lt;/td&gt;&lt;td&gt;3%&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;While Mahadevapura has the highest number of unidentified trees, Yelahanka tops the list when we see it percentage-wise. Yelahanka has only ~10,000 of the around 3 lakh trees surveyed, and only ~3,000 of these have been identified. This could either suggest that most trees here are wild and diverse or that there may be operational or skill bottlenecks leading to trees not being identified. Or it could be that the identification is being done by a common off-field team, and they haven’t gotten around to the Yelahanka data yet. This should hopefully be clear when the final data is published.&lt;/p&gt;
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;A tree census by BBMP in Bengaluru is a first-of-its-kind activity, and this is my analysis of the data I could procure. My motivation to do this is my love for the city and its trees (maybe a bit of my love for number crunching too). Special thanks to OpenCity for hosting the data I used in the analysis: the &lt;a rel=&quot;external&quot; href=&quot;https://data.opencity.in/dataset/bengaluru-tree-census-data&quot;&gt;tree census dataset&lt;/a&gt; and &lt;a rel=&quot;external&quot; href=&quot;https://data.opencity.in/dataset/bbmp-ward-information/resource/bbmp-zone-boundaries---2022&quot;&gt;the BBMP zone boundaries map&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;As mentioned earlier, the census is far from complete, and this analysis only gives us preliminary insights. BBMP has not either completed the census or published the full dataset. Whenever the full data is publicly available, I hope to update this analysis.&lt;/p&gt;
+&lt;p&gt;I used Python for the analysis, and &lt;a rel=&quot;external&quot; href=&quot;https://github.com/kdqed/bbmp-tree-census-analysis&quot;&gt;the code is on my GitHub&lt;/a&gt;.&lt;/p&gt;
+</description>
+      </item>
+    </channel>
+</rss>
+

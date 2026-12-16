@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    
+    
+    <title>Meet The Trees of Bengaluru: BBMP Tree Census Data Analysis</title>
+    <meta property="og:title" content="Meet The Trees of Bengaluru: BBMP Tree Census Data Analysis | Karthik Devan (kdqed)">
+    <meta name="twitter:title" content="Meet The Trees of Bengaluru: BBMP Tree Census Data Analysis | Karthik Devan (kdqed)">
+    
+
+    
+    <meta name="description" content="A deep-dive into the tree census data published by BBMP so far.">
+    <meta property="og:description" content="A deep-dive into the tree census data published by BBMP so far.">
+    <meta name="twitter:description" content="A deep-dive into the tree census data published by BBMP so far.">
+    
+    
+    
+    <link rel="canonical" href="https://kdqed.com/blog/bbmp-tree-census-analysis/">
+    <meta property="og:url" content="https://kdqed.com/blog/bbmp-tree-census-analysis/">
+      
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#222428">
+
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Karthik Devan (@kdqed) - Solo Agency">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    
+    <meta property="og:image" content="https://kdqed.com/assets/covers/bbmp-tree-census.webp">
+    <meta property="twitter:image" content="https://kdqed.com/assets/covers/bbmp-tree-census.webp">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+      
+    <style>
+      /* 1. Layout */
+      @font-face {
+        font-family: "Open Mono";
+        font-display: swap;
+        src: url("/assets/brand/OpenMono-Regular.ttf");
+        font-weight: 100 1000;
+        font-stretch: 75% 200%;
+      }
+      
+      :root {
+        --base-size: clamp(16px, 1.5vw, 32px);
+        font-size: var(--base-size);
+        
+        --bg1: #f2f4f8;
+        --bg1t: #f2f4f8f8;
+        --bg1t2: #f2f4f880;
+        --bg2: #e2e4e8;
+        --fg1: #40484c;
+        --fg2: #2b3033;
+        --t1: #00a0c0;
+        --t2: #007890;
+
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        :root {  
+          --bg1: #222428;
+          --bg1t: #222428f8;
+          --bg1t2: #222428a0;
+          --bg2: #33363c;
+          --fg1: #929da2;
+          --fg2: #d9dddf;
+          --t1: #007890;
+          --t2: #00a0c0;
+        }
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        font-family: "Open Mono", sans-serif;
+        line-height: 250%;
+        letter-spacing: 0.02rem;
+        font-variant-emoji: text;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-size: var(--base-size);
+        background: var(--bg1);
+        color: var(--fg1);
+      }
+
+      header {
+        padding: 1rem;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 1.5rem;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        background: linear-gradient(to bottom, var(--bg1t), transparent);
+        color: var(--fg2);
+      }
+      
+      header::after {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6rem;
+        z-index: -1;
+        content: "";
+        -webkit-mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        backdrop-filter: blur(64px);
+      }
+
+      header nav {
+        display: flex;
+        align-self: stretch;
+        align-items: center;
+        justify-content: end;
+        gap: 1.5rem;
+      }
+
+      header a {
+        display: inline-flex;
+        align-self: stretch;
+        align-items: center;
+        color: inherit;
+      }
+
+      header nav a {
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
+      header .logo-link svg {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      footer {
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      footer .logo-link {
+        font-size: 1.25rem;
+        text-decoration: none;
+        color: var(--t2);
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        align-self: start;
+        margin-top: 1rem;
+      }
+
+      footer .logo-link svg {
+        width: 5rem;
+        height: 5rem;
+      }
+
+      footer span {
+        line-height: 150%;
+      }
+
+      footer h3 {
+        color: var(--fg2);
+        font-size: 1.1;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      footer>div {
+        display: inline-grid;
+        gap: 0.25rem;
+        align-content: start;
+        padding: 0 0.5rem;
+      }
+
+      footer div>a {
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      /*@media (orientation: portrait) {
+        header {
+          grid-template-columns: auto auto;
+        }
+      
+        header nav {
+          grid-area: 2 / 1 / 3 / 3;
+          padding-right: 1rem;
+        }
+      }*/
+
+
+      /* Default Styles For Tags */
+      a {
+        color: inherit;
+      }
+      
+      section {
+        display: grid;
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      section:first-child {
+        padding-top: 33vh;
+        position: relative;
+      }
+
+      section.blog-content {
+        padding: 2rem max(1rem, calc((100vw - 110vh)/2));
+      }
+      
+      body.home section:first-child {
+        padding-top: 20vh;
+      }
+
+      hgroup {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        text-align: center;
+      }
+
+      hgroup p {
+        text-wrap: balance;
+      }
+
+      hgroup .p-flex {
+        justify-content: center;
+      }
+
+      body.home hgroup {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 200%;
+        text-wrap: balance;
+        width: 100%;
+        color: var(--fg2);
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        color: var(--t2);
+        text-wrap: balance;
+        width: 100%;
+        font-weight: 700;
+      }
+
+      p {
+        width: 100%;
+      }
+
+      @media (orientation: portrait) {
+        hgroup {
+          text-align: left;
+          align-items: start;
+        }
+
+        body.home hgroup {
+          align-items: center;
+        }
+
+        hgroup .p-flex {
+          justify-content: start;
+        }
+      }
+      
+      /* Components */
+      .accent {
+        color: var(--t2);
+      }
+      
+      .backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -20;
+        background-color: var(--bg1);
+        background-size: cover;
+        background-position: 50% 50%;
+      }
+
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -19;
+        background: linear-gradient(to bottom, var(--bg1t2), var(--bg1));
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 0.5rem;
+      }
+
+      .cards h2 {
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        width: 100%;
+        display: inline-grid;
+        grid-template-rows: auto auto 1fr;
+        padding: 0.75rem;
+        text-decoration: none;
+        gap: 0.5rem;
+        position: relative;
+        color: var(--fg1);
+        font-size: 0.9rem;
+        border: 0.05rem solid var(--bg2);
+      }
+
+      .card:hover {
+        border-color: var(--fg2);
+      }
+
+      .card .backdrop {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3;
+        padding: 0.1rem;
+        object-fit: cover;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        backdrop-filter: blur(16px) brightness(0.4);
+      }
+
+      .card img.main {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      .card .title {
+        color: var(--fg2);
+        font-weight: 700;
+      }
+      
+      .cta {
+        text-decoration: none;
+        background: var(--fg2);
+        color: var(--bg1);
+        display: inline-flex;
+        text-transform: uppercase;
+        padding: 0 1rem;
+        font-size: 0.9rem;
+      }
+
+      p .cta {
+        margin: 1rem 0;
+      }
+
+      .dp {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.2rem;
+      }
+
+      body.home .dp {
+        width: 8rem;
+        height: 8rem;
+        border-radius: 20rem;
+        border: 0.3rem solid var(--fg1);
+      }
+
+      .p-flex {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        text-wrap: balance;
+      }
+
+      /* Blog bits */
+      .blog-content a:not(.cta) {
+        color: var(--t1);
+        text-decoration: underline;
+        text-decoration-thickness: 0.05rem;
+        text-underline-offset: 0.2rem;
+      }
+      
+      .blog-content p {
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+      }
+      
+      .blog-content table {
+        width: 100%;
+        border-collapse: collapse;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content>table th {
+        background: var(--t1);
+        color: var(--bg1);
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content>table td {
+        background: var(--bg2);
+        white-space: wrap;
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content blockquote {
+        background: var(--bg2);
+        padding: 2ch 2ch 2ch 1.5ch;
+        border-left: 0.5ch solid var(--t1);
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content blockquote>p {
+        margin-bottom: 0;
+      }
+      
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+            
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        background: var(--bg2);
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content code, .blog-content code * {
+        font-family: "Open Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--fg1);
+      }
+
+      .blog-content ul, .blog-content ol {
+        list-style-position: inside;
+        padding-left: 0ch;
+        margin-bottom: 1rem;
+      }
+    </style>
+
+    
+	  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        
+        "@type": "BlogPosting",
+        
+        "headline": "Meet The Trees of Bengaluru: BBMP Tree Census Data Analysis",
+        "image": [
+          
+          "/assets/covers/bbmp-tree-census.webp"
+          
+        ],
+        "datePublished": "2025-01-22",
+        "dateModified": "2025-01-22",
+        "author": [{
+          "@type": "Person",
+          "name": "Karthik Devan",
+          "url": "https://kdqed.com"
+        }]
+      }
+    </script>
+		
+		
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 33.866666 33.866666">
+          <path
+            style="fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+            d="m 16.933333,10.583334 v 12.699998 l -10.9985226,-6.35 V 4.2333335 L 27.931854,16.933332 v 6.35 l -5.49926,-3.175 -16.4977836,9.525001 V 16.933332 Z"
+            id="path6" 
+          />
+          <circle
+            style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:1.75;stroke-linecap:butt;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+            id="path9"
+            cx="13.074368"
+            cy="16.933332"
+            r="1.3229166" 
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+      </a>
+      <nav>
+        <a href="/#services">Services</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a href="mailto:krtdvn@gmail.com" class="cta">Contact</a>
+    </header>
+    <main>
+      
+<section>
+  
+  <div class="backdrop" style="background-image: url(/assets/covers/bbmp-tree-census.webp)"></div>
+  
+  <hgroup>
+    <h1 class="title">
+      Meet The Trees of Bengaluru: BBMP Tree Census Data Analysis
+    </h1>
+    <p class="subtitle">A deep-dive into the tree census data published by BBMP so far.</p>
+    <p class="p-flex center">
+      <img src="/assets/brand/dp2.png" class="dp" alt="Karthik Devan"/>
+      <strong>Karthik Devan</strong>
+      <span>/</span>
+      <strong>22 Jan 2025</strong>
+    </p>
+  </hgroup>
+</section>
+<section class="blog-content">
+  <p>Bengaluru loves its trees! India hasn’t had its human population census in 14 years now, but here's our city, doing a tree census. The priorities are clear. I was born and (mostly) live here, and needless to say, these trees are a huge part of my life. Obviously, I wanted to get my hands on this data and see what it says.</p>
+<p>A <a rel="external" href="https://bangaloremirror.indiatimes.com/bangalore/civic/citizens-can-now-shape-bengalurus-tree-census/articleshow/115576717.cms">Bangalore Mirror article from November 2024</a> says that the census data for about 3 lakh trees is accessible at a certain Tree Census Dashboard at the URL <a rel="external" href="https://kgis.ksrsac.in/test/">https://kgis.ksrsac.in/test/</a>. As expected, the URL presented me with a login gate, and I could not access the data. However, the data was accessible on the <a rel="external" href="https://data.opencity.in/dataset/bengaluru-tree-census-data">OpenCity Urban Data Portal</a>. I downloaded this dataset and ran some exploratory data analyses on it. The data consists of 2,86,780 trees with the species name, zone name, ward number, and geographical coordinates of each tree. As per the news article above, this data is only partial, and more than 15 lakh trees are yet to be counted.</p>
+<p>I’m presenting my findings below.</p>
+<h2 id="index">Index</h2>
+<ol>
+<li>City-Wide Tree Density</li>
+<li>Zone-Wise Tree Distribution</li>
+<li>Tree Species Distribution</li>
+<li>Popular Trees By Zone</li>
+<li>Unidentified Trees</li>
+<li>Conclusion</li>
+</ol>
+<h2 id="city-wide-tree-density">City-Wide Tree Density</h2>
+<p>I divided the city map into small hexagonal bins using <a rel="external" href="https://h3geo.org/">Uber’s H3 grid system</a>. Using the geographical coordinates of each tree, I counted how many trees fell into each bin. The result is a heatmap of surveyed tree coverage in the city:</p>
+<p><img src="/assets/posts/bbmp-tree-census-analysis/density_map.png" alt="BBMP Tree Census Density Map" /></p>
+<p>Trees in the data are not evenly distributed across the city. They rather appear in small clusters, suggesting that the survey may be ongoing area-wise. This map does not seem to represent the green cover distribution in Bengaluru yet.</p>
+<h2 id="zone-wise-tree-distribution">Zone-Wise Tree Distribution</h2>
+<p>The next thing I explored was how the surveyed trees were spread out across the zones. BBMP has 8 zones, namely East, West, South, Rajarajeshwari Nagar, Mahadevapura, Bommanahalli, Yelahanka, and Dasarahalli.</p>
+<blockquote>
+<p>NOTE: There were no data points from Dasarahalli in this dataset.</p>
+</blockquote>
+<p>By counting the number of trees in each zone and dividing it by the sq. km. area of that zone, I was able to compute the tree density for the zones. This is shown below, as a map and in a table.</p>
+<p><img src="/assets/posts/bbmp-tree-census-analysis/zonewise_density_map.png" alt="BBMP Tree Census Zone-Wise Density Map" /></p>
+<table><thead><tr><th>Zone</th><th>Total Surveyed Trees</th><th>Trees Per Sq. km</th></tr></thead><tbody>
+<tr><td>South</td><td>58652</td><td>961</td></tr>
+<tr><td>Rajarajeshwari Nagar</td><td>90205</td><td>779</td></tr>
+<tr><td>Bommanahalli</td><td>50096</td><td>513</td></tr>
+<tr><td>East</td><td>29803</td><td>325</td></tr>
+<tr><td>West</td><td>13581</td><td>272</td></tr>
+<tr><td>Mahadevapura</td><td>33936</td><td>198</td></tr>
+<tr><td>Yelahanka</td><td>10507</td><td>106</td></tr>
+<tr><td>Dasarahalli</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p>As of now, South and Rajarajeshwari Nagar zones are leading the tree density table, while Yelahanka has the least number of trees per sq. km.</p>
+<h2 id="tree-species-distribution">Tree Species Distribution</h2>
+<p>The data also had a ‘TreeName’ column with the scientific name of each tree. This led me to analyze the diversity of tree species.</p>
+<p>The data had mentions of 233 different species of trees, excluding the trees labeled as ‘Others’, which I refer to as ‘unidentified trees’ and discuss in a later section. Unidenfitied trees accounted for 14% of the total. The full list of trees is available <a rel="external" href="https://github.com/kdqed/bbmp-tree-census-analysis/blob/main/results/tree_name_count.md">here</a>. The most common trees (greater than 1% of total) are shown in the table below:</p>
+<table><thead><tr><th>Tree Name</th><th>Common Name</th><th>Count</th><th>Percentage</th></tr></thead><tbody>
+<tr><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>68982</td><td>24%</td></tr>
+<tr><td>Others</td><td>-</td><td>39565</td><td>14%</td></tr>
+<tr><td>Swietenia Mahagoni (L.) Jacq.</td><td>American Mahogany</td><td>16313</td><td>6%</td></tr>
+<tr><td>Tabebuia Rosea (Bertol) Dc.</td><td>Rosy Trumpet</td><td>9690</td><td>3%</td></tr>
+<tr><td>Saraca Asoca (Roxb.) De Wilde</td><td>Ashoka Tree</td><td>8523</td><td>3%</td></tr>
+<tr><td>Cocos Nucifera L.</td><td>Coconut Tree</td><td>6597</td><td>2%</td></tr>
+<tr><td>Peltophorum Pterocarpum (Dc.) Back. Ex K. Heyne</td><td>Yellow Flame Tree</td><td>6232</td><td>2%</td></tr>
+<tr><td>Markhamia Lutea (Benth.) K.Schum</td><td>Nile Trumpet</td><td>6099</td><td>2%</td></tr>
+<tr><td>Terminalia Catappa L</td><td>Indian Almond</td><td>6052</td><td>2%</td></tr>
+<tr><td>Wrightia Tinctoria (Roxb.) R. Br</td><td>Pala Indigo</td><td>5967</td><td>2%</td></tr>
+<tr><td>Samanea Saman (Jacq.) Merr.</td><td>Rain Tree</td><td>5828</td><td>2%</td></tr>
+<tr><td>Acacia Auriculiformis Cunn. Ex Benth</td><td>Earleaf Acacia</td><td>4865</td><td>2%</td></tr>
+<tr><td>Roystonea Regia (H.B.K) O. F. Cook</td><td>Royal Palm</td><td>4013</td><td>1%</td></tr>
+<tr><td>Mangifera Indica L.</td><td>Mango Tree</td><td>3972</td><td>1%</td></tr>
+<tr><td>Ficus Benghalensis L.</td><td>Banyan Tree</td><td>3907</td><td>1%</td></tr>
+<tr><td>Azadirachta Indica A. Juss.</td><td>Neem / Margosa</td><td>3896</td><td>1%</td></tr>
+<tr><td>Ptychosperma Macarthuri Nichols</td><td>Macarthur Palm</td><td>3865</td><td>1%</td></tr>
+<tr><td>Delonix Regia (Bojer Ex Hook.) Raf.</td><td>Flame Tree</td><td>3718</td><td>1%</td></tr>
+<tr><td>Eucalyptus Tereticornis Sm.</td><td>Nilgiri Tree</td><td>3582</td><td>1%</td></tr>
+<tr><td>Hydristele Wendlandiana (C. Moore &amp; F. Muell.) H. Wendl. &amp; Drude</td><td>Wendland’s Palm</td><td>3579</td><td>1%</td></tr>
+<tr><td>Spathodea Campanulata P. Beauv</td><td>African Tulip Tree</td><td>3354</td><td>1%</td></tr>
+<tr><td>Syzygium Cumini (L.) Skeels</td><td>Jamun Tree</td><td>3322</td><td>1%</td></tr>
+<tr><td>Grevillea Robusta Cunn. Ex R. Br.</td><td>Silver Oak</td><td>3303</td><td>1%</td></tr>
+<tr><td>Thespesia Populnea</td><td>Indian Tulip</td><td>2963</td><td>1%</td></tr>
+<tr><td>Millingtonia Hortensis L.F</td><td>Indian Cork Tree</td><td>2887</td><td>1%</td></tr>
+</tbody></table>
+<p><em>Pongamia pinnata</em> (Honge) single-handedly accounts for about a quarter of the data. No other tree species is above 6% of the total. <a rel="external" href="https://opencity.in/explainer/explainer-bengaluru-tree-census-data/">Opencity has a similar analysis</a>, and they say this is a pretty diverse distribution.</p>
+<h2 id="popluar-trees-by-zone">Popluar Trees By Zone</h2>
+<p>Combining the above two analyses, I looked at which are the most popular trees in each zone. The top 3 trees in each zone are shown below:</p>
+<table><thead><tr><th>Zone</th><th>TreeName</th><th>Common Name</th><th>Count</th></tr></thead><tbody>
+<tr><td>Bommanahalli</td><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>16877</td></tr>
+<tr><td></td><td>Tabebuia Rosea (Bertol) Dc.</td><td>Rosy Trumpet</td><td>2588</td></tr>
+<tr><td></td><td>Swietenia Mahagoni (L.) Jacq.</td><td>American Mahogany</td><td>2375</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>East</td><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>3884</td></tr>
+<tr><td></td><td>Markhamia Lutea (Benth.) K.Schum</td><td>Nile Trumpet</td><td>3639</td></tr>
+<tr><td></td><td>Swietenia Mahagoni (L.) Jacq.</td><td>American Mahogany</td><td>2444</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>Mahadevapura</td><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>4501</td></tr>
+<tr><td></td><td>Tabebuia Rosea (Bertol) Dc.</td><td>Rosy Trumpet</td><td>1706</td></tr>
+<tr><td></td><td>Markhamia Lutea (Benth.) K.Schum</td><td>Nile Trumpet</td><td>1412</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>Rajarajeshwari Nagar</td><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>33877</td></tr>
+<tr><td></td><td>Wrightia Tinctoria (Roxb.) R. Br</td><td>Pala Indigo</td><td>5471</td></tr>
+<tr><td></td><td>Acacia Auriculiformis Cunn. Ex Benth</td><td>Earleaf Acacia</td><td>4446</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>South</td><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>7182</td></tr>
+<tr><td></td><td>Swietenia Mahagoni (L.) Jacq.</td><td>American Mahogany</td><td>4662</td></tr>
+<tr><td></td><td>Ptychosperma Macarthuri Nichols</td><td>Macarthur Palm</td><td>3302</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>West</td><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>2114</td></tr>
+<tr><td></td><td>Swietenia Mahagoni (L.) Jacq.</td><td>American Mahogany</td><td>1614</td></tr>
+<tr><td></td><td>Saraca Asoca (Roxb.) De Wilde</td><td>Ashoka Tree</td><td>1142</td></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+<tr><td>Yelahanka</td><td>Acacia Nilotica (L.) Del. Subsp. Indica (Benth.) Brenan</td><td>Babul / Gum Arabic Tree</td><td>1060</td></tr>
+<tr><td></td><td>Pongamia Pinnata (L.) Pierre</td><td>Honge</td><td>547</td></tr>
+<tr><td></td><td>Roystonea Regia (H.B.K) O. F. Cook</td><td>Royal Palm</td><td>299</td></tr>
+</tbody></table>
+<p><em>Pongamia pinnata</em> tops in each zone, except Yelahanka, where it is <em>Acacia nilotica</em> (Babul/Gum Arabic Tree). It is well adapted to dry weather, and this could be a possible explanation of its popularity in Yelahanka.</p>
+<h2 id="unidentified-trees">Unidentified Trees</h2>
+<p>Around 14% of the trees in the dataset were labeled as 'Others’ and it is not yet known whether the species names for these trees will be made available. To dig deeper, I determined the zone-wise distribution of unidentified trees, shown below:</p>
+<table><thead><tr><th>Zone</th><th>Unidentified Trees</th><th>% Unidentified</th></tr></thead><tbody>
+<tr><td>Yelahanka</td><td>7545</td><td>72%</td></tr>
+<tr><td>Mahadevapura</td><td>10380</td><td>31%</td></tr>
+<tr><td>Bommanahalli</td><td>9820</td><td>20%</td></tr>
+<tr><td>Rajarajeshwari Nagar</td><td>6701</td><td>7%</td></tr>
+<tr><td>South</td><td>3716</td><td>6%</td></tr>
+<tr><td>West</td><td>517</td><td>4%</td></tr>
+<tr><td>East</td><td>886</td><td>3%</td></tr>
+</tbody></table>
+<p>While Mahadevapura has the highest number of unidentified trees, Yelahanka tops the list when we see it percentage-wise. Yelahanka has only ~10,000 of the around 3 lakh trees surveyed, and only ~3,000 of these have been identified. This could either suggest that most trees here are wild and diverse or that there may be operational or skill bottlenecks leading to trees not being identified. Or it could be that the identification is being done by a common off-field team, and they haven’t gotten around to the Yelahanka data yet. This should hopefully be clear when the final data is published.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>A tree census by BBMP in Bengaluru is a first-of-its-kind activity, and this is my analysis of the data I could procure. My motivation to do this is my love for the city and its trees (maybe a bit of my love for number crunching too). Special thanks to OpenCity for hosting the data I used in the analysis: the <a rel="external" href="https://data.opencity.in/dataset/bengaluru-tree-census-data">tree census dataset</a> and <a rel="external" href="https://data.opencity.in/dataset/bbmp-ward-information/resource/bbmp-zone-boundaries---2022">the BBMP zone boundaries map</a>.</p>
+<p>As mentioned earlier, the census is far from complete, and this analysis only gives us preliminary insights. BBMP has not either completed the census or published the full dataset. Whenever the full data is publicly available, I hope to update this analysis.</p>
+<p>I used Python for the analysis, and <a rel="external" href="https://github.com/kdqed/bbmp-tree-census-analysis">the code is on my GitHub</a>.</p>
+
+</section>
+
+    </main>
+    <footer class="cards">
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+        <span>Karthik Devan (@kdqed)</span>
+      </a>
+      <div>
+        <h3>Services</h3>
+        <a href="https://github.com/kdqed">Fractional CTO/Engineering</a>
+        <a href="/ai-automations/">AI Automations</a>
+        <a href="/technical-writing/">Technical Writing</a>
+        <a href="/cybersecurity/">Cybersecurity</a>
+        <a href="/data-analysis/">Data Analysis</a>
+        <a href="/seo/">SEO/AEO/GEO</a>
+        <a href="/game-design/">Game Design</a>
+        <a href="/branding/">Branding</a>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <a href="mailto:krtdvn@gmail.com">Email: krtdvn@gmail.com</a>
+        <a href="https://github.com/kdqed">GitHub</a>
+        <a href="https://www.producthunt.com/@kdqed">ProductHunt</a>
+        <a href="https://linkedin.com/in/kdqed">LinkedIn</a>
+        <a href="/feed.xml">Feed</a>
+        <a href="https://mapscrollerdiaries.substack.com">Travel Blog</a>
+        <a href="https://instagram.com/kdqed">Instagram</a>
+        <a href="https://x.com/kdqed">X</a>
+      </div>
+    </footer>
+  </body>
+</html>

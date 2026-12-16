@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    
+    
+    <title>AI &amp; Iron Man: Why is the Man inside the Iron instead of vibing?</title>
+    <meta property="og:title" content="AI &amp; Iron Man: Why is the Man inside the Iron instead of vibing? | Karthik Devan (kdqed)">
+    <meta name="twitter:title" content="AI &amp; Iron Man: Why is the Man inside the Iron instead of vibing? | Karthik Devan (kdqed)">
+    
+
+    
+    <meta name="description" content="Sometimes, you do need to be hands-on">
+    <meta property="og:description" content="Sometimes, you do need to be hands-on">
+    <meta name="twitter:description" content="Sometimes, you do need to be hands-on">
+    
+    
+    
+    <link rel="canonical" href="https://kdqed.com/blog/iron-man-got-no-vibes/">
+    <meta property="og:url" content="https://kdqed.com/blog/iron-man-got-no-vibes/">
+      
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#222428">
+
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Karthik Devan (@kdqed) - Solo Agency">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    
+    <meta property="og:image" content="https://kdqed.com/assets/covers/ai-suit-no-vibes.png">
+    <meta property="twitter:image" content="https://kdqed.com/assets/covers/ai-suit-no-vibes.png">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+      
+    <style>
+      /* 1. Layout */
+      @font-face {
+        font-family: "Open Mono";
+        font-display: swap;
+        src: url("/assets/brand/OpenMono-Regular.ttf");
+        font-weight: 100 1000;
+        font-stretch: 75% 200%;
+      }
+      
+      :root {
+        --base-size: clamp(16px, 1.5vw, 32px);
+        font-size: var(--base-size);
+        
+        --bg1: #f2f4f8;
+        --bg1t: #f2f4f8f8;
+        --bg1t2: #f2f4f880;
+        --bg2: #e2e4e8;
+        --fg1: #40484c;
+        --fg2: #2b3033;
+        --t1: #00a0c0;
+        --t2: #007890;
+
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        :root {  
+          --bg1: #222428;
+          --bg1t: #222428f8;
+          --bg1t2: #222428a0;
+          --bg2: #33363c;
+          --fg1: #929da2;
+          --fg2: #d9dddf;
+          --t1: #007890;
+          --t2: #00a0c0;
+        }
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        font-family: "Open Mono", sans-serif;
+        line-height: 250%;
+        letter-spacing: 0.02rem;
+        font-variant-emoji: text;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-size: var(--base-size);
+        background: var(--bg1);
+        color: var(--fg1);
+      }
+
+      header {
+        padding: 1rem;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 1.5rem;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        background: linear-gradient(to bottom, var(--bg1t), transparent);
+        color: var(--fg2);
+      }
+      
+      header::after {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6rem;
+        z-index: -1;
+        content: "";
+        -webkit-mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        backdrop-filter: blur(64px);
+      }
+
+      header nav {
+        display: flex;
+        align-self: stretch;
+        align-items: center;
+        justify-content: end;
+        gap: 1.5rem;
+      }
+
+      header a {
+        display: inline-flex;
+        align-self: stretch;
+        align-items: center;
+        color: inherit;
+      }
+
+      header nav a {
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
+      header .logo-link svg {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      footer {
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      footer .logo-link {
+        font-size: 1.25rem;
+        text-decoration: none;
+        color: var(--t2);
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        align-self: start;
+        margin-top: 1rem;
+      }
+
+      footer .logo-link svg {
+        width: 5rem;
+        height: 5rem;
+      }
+
+      footer span {
+        line-height: 150%;
+      }
+
+      footer h3 {
+        color: var(--fg2);
+        font-size: 1.1;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      footer>div {
+        display: inline-grid;
+        gap: 0.25rem;
+        align-content: start;
+        padding: 0 0.5rem;
+      }
+
+      footer div>a {
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      /*@media (orientation: portrait) {
+        header {
+          grid-template-columns: auto auto;
+        }
+      
+        header nav {
+          grid-area: 2 / 1 / 3 / 3;
+          padding-right: 1rem;
+        }
+      }*/
+
+
+      /* Default Styles For Tags */
+      a {
+        color: inherit;
+      }
+      
+      section {
+        display: grid;
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      section:first-child {
+        padding-top: 33vh;
+        position: relative;
+      }
+
+      section.blog-content {
+        padding: 2rem max(1rem, calc((100vw - 110vh)/2));
+      }
+      
+      body.home section:first-child {
+        padding-top: 20vh;
+      }
+
+      hgroup {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        text-align: center;
+      }
+
+      hgroup p {
+        text-wrap: balance;
+      }
+
+      hgroup .p-flex {
+        justify-content: center;
+      }
+
+      body.home hgroup {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 200%;
+        text-wrap: balance;
+        width: 100%;
+        color: var(--fg2);
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        color: var(--t2);
+        text-wrap: balance;
+        width: 100%;
+        font-weight: 700;
+      }
+
+      p {
+        width: 100%;
+      }
+
+      @media (orientation: portrait) {
+        hgroup {
+          text-align: left;
+          align-items: start;
+        }
+
+        body.home hgroup {
+          align-items: center;
+        }
+
+        hgroup .p-flex {
+          justify-content: start;
+        }
+      }
+      
+      /* Components */
+      .accent {
+        color: var(--t2);
+      }
+      
+      .backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -20;
+        background-color: var(--bg1);
+        background-size: cover;
+        background-position: 50% 50%;
+      }
+
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -19;
+        background: linear-gradient(to bottom, var(--bg1t2), var(--bg1));
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 0.5rem;
+      }
+
+      .cards h2 {
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        width: 100%;
+        display: inline-grid;
+        grid-template-rows: auto auto 1fr;
+        padding: 0.75rem;
+        text-decoration: none;
+        gap: 0.5rem;
+        position: relative;
+        color: var(--fg1);
+        font-size: 0.9rem;
+        border: 0.05rem solid var(--bg2);
+      }
+
+      .card:hover {
+        border-color: var(--fg2);
+      }
+
+      .card .backdrop {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3;
+        padding: 0.1rem;
+        object-fit: cover;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        backdrop-filter: blur(16px) brightness(0.4);
+      }
+
+      .card img.main {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      .card .title {
+        color: var(--fg2);
+        font-weight: 700;
+      }
+      
+      .cta {
+        text-decoration: none;
+        background: var(--fg2);
+        color: var(--bg1);
+        display: inline-flex;
+        text-transform: uppercase;
+        padding: 0 1rem;
+        font-size: 0.9rem;
+      }
+
+      p .cta {
+        margin: 1rem 0;
+      }
+
+      .dp {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.2rem;
+      }
+
+      body.home .dp {
+        width: 8rem;
+        height: 8rem;
+        border-radius: 20rem;
+        border: 0.3rem solid var(--fg1);
+      }
+
+      .p-flex {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        text-wrap: balance;
+      }
+
+      /* Blog bits */
+      .blog-content a:not(.cta) {
+        color: var(--t1);
+        text-decoration: underline;
+        text-decoration-thickness: 0.05rem;
+        text-underline-offset: 0.2rem;
+      }
+      
+      .blog-content p {
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+      }
+      
+      .blog-content table {
+        width: 100%;
+        border-collapse: collapse;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content>table th {
+        background: var(--t1);
+        color: var(--bg1);
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content>table td {
+        background: var(--bg2);
+        white-space: wrap;
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content blockquote {
+        background: var(--bg2);
+        padding: 2ch 2ch 2ch 1.5ch;
+        border-left: 0.5ch solid var(--t1);
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content blockquote>p {
+        margin-bottom: 0;
+      }
+      
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+            
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        background: var(--bg2);
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content code, .blog-content code * {
+        font-family: "Open Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--fg1);
+      }
+
+      .blog-content ul, .blog-content ol {
+        list-style-position: inside;
+        padding-left: 0ch;
+        margin-bottom: 1rem;
+      }
+    </style>
+
+    
+	  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        
+        "@type": "BlogPosting",
+        
+        "headline": "AI &amp; Iron Man: Why is the Man inside the Iron instead of vibing?",
+        "image": [
+          
+          "/assets/covers/ai-suit-no-vibes.png"
+          
+        ],
+        "datePublished": "2026-03-18",
+        "dateModified": "2026-03-18",
+        "author": [{
+          "@type": "Person",
+          "name": "Karthik Devan",
+          "url": "https://kdqed.com"
+        }]
+      }
+    </script>
+		
+		
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 33.866666 33.866666">
+          <path
+            style="fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+            d="m 16.933333,10.583334 v 12.699998 l -10.9985226,-6.35 V 4.2333335 L 27.931854,16.933332 v 6.35 l -5.49926,-3.175 -16.4977836,9.525001 V 16.933332 Z"
+            id="path6" 
+          />
+          <circle
+            style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:1.75;stroke-linecap:butt;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+            id="path9"
+            cx="13.074368"
+            cy="16.933332"
+            r="1.3229166" 
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+      </a>
+      <nav>
+        <a href="/#services">Services</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a href="mailto:krtdvn@gmail.com" class="cta">Contact</a>
+    </header>
+    <main>
+      
+<section>
+  
+  <div class="backdrop" style="background-image: url(/assets/covers/ai-suit-no-vibes.png)"></div>
+  
+  <hgroup>
+    <h1 class="title">
+      AI &amp; Iron Man: Why is the Man inside the Iron instead of vibing?
+    </h1>
+    <p class="subtitle">Sometimes, you do need to be hands-on</p>
+    <p class="p-flex center">
+      <img src="/assets/brand/dp2.png" class="dp" alt="Karthik Devan"/>
+      <strong>Karthik Devan</strong>
+      <span>/</span>
+      <strong>18 Mar 2026</strong>
+    </p>
+  </hgroup>
+</section>
+<section class="blog-content">
+  <p>As LLMs get better and better equipped with good tooling, most AI evangelists are selling the "AI will replace our workforce" narrative. The most notorious is probably Andrej Karpathy who came up with the idea of 'vibing', and quite often posts "Look how much my AI did without me touching anything". Such things, in my opinion, are purely marketing gimmicks. I'd say, typically a human + AI workflow is surely better and often faster than running Claude Code and watching it struggle for 2 hours. Other similar narratives go like "English is going to be the only programming language" and "no one is going to read/write code anymore". Another one: "Everyone is going to be a manager, no more engineers."</p>
+<p>However, from my experience, and of several folks I know personally, AI has been only a great amplifier and augmenter of skills and talents that folks already have. And of incompetencies too. Somebody recently described a project to me and asked "Can Claude Code do this?", and I replied: "Depends on who uses Claude Code". One can use Claude to generate 10000 lines of React slop or 100 lines of vanilla JS that does the same thing. It depends.</p>
+<blockquote>
+<p>Hot take: AI only makes things faster if you know what you're doing</p>
+</blockquote>
+<p>One of the ways I've been describing this experience of mine to other folks is the Iron Man narrative. Why is the Man still inside in the Iron when he has JARVIS to control the Iron and a whole fleet of Irons? I asked Gemini this question, and what we can learn about AI replacing people from this analogy. I'm paraphrasing the conversation below.</p>
+<hr />
+<p><strong>Me</strong>:</p>
+<p>Why does Tony Stark stay inside the suit in Iron Man and all the other movies/comics when he can just command it remotely?</p>
+<hr />
+<p><strong>Gemini</strong>:</p>
+<p>While Tony Stark does frequently use remote-operated suits (like the "Iron Legion" in Iron Man 3 or the "Sentry Mode" in Spider-Man: Homecoming), there are several strategic and narrative reasons why he usually chooses to stay inside the armor.</p>
+<h3 id="1-latency-and-signal-interference">1. Latency and Signal Interference</h3>
+<p>In a high-stakes dogfight or a battle against superpowered beings, even a millisecond of lag can be fatal. Remote piloting relies on a data link that can be jammed, hacked, or physically obstructed by deep-underground bunkers or atmospheric interference. By being physically present, Tony ensures a zero-latency connection between his brain and the suit's HUD and movement systems.</p>
+<h3 id="2-the-human-element-and-intuition">2. The "Human Element" and Intuition</h3>
+<p>Tony often argues that the suit is an extension of himself, not just a drone. Artificial intelligence (like JARVIS or FRIDAY) is excellent at calculations, but it lacks the unpredictable human intuition needed to outsmart an opponent. Being in the suit allows him to make split-second "gut" decisions that an algorithm might not prioritize, such as self-sacrifice or creative problem-solving.</p>
+<h3 id="3-survivability-and-life-support">3. Survivability and Life Support</h3>
+<p>The Iron Man suit isn't just a weapon; it is a high-tech life-support system. In the early films, it literally kept his heart beating. Even after his surgery, the suit provides:</p>
+<p>Physical Protection: Tony is a "glass cannon"—a genius human who is physically vulnerable. The safest place for him on a battlefield is inside the most durable object in the room.</p>
+<p>Environmental Control: It allows him to survive in the vacuum of space, underwater, or in toxic environments where he might need to lead or command from the front.</p>
+<h3 id="4-accountability-and-leadership">4. Accountability and Leadership</h3>
+<p>From a character standpoint, Tony struggles with the idea of "automated" protection (which is the central conflict of Avengers: Age of Ultron). He feels a moral obligation to be the one pulling the trigger or taking the hits. Leading from a remote bunker would distance him from the consequences of his actions—a detachment he spent his entire post-Afghanistan life trying to avoid.</p>
+<hr />
+<p><strong>Me</strong>:</p>
+<p>Apply this analogy to AI models and tell me how they will impact work</p>
+<hr />
+<p><strong>Gemini</strong>:</p>
+<p>The "Pilot vs. Remote" analogy perfectly maps onto the current evolution of AI in the workplace. Just as Tony Stark shifted from being the sole operator to managing an "Iron Legion," we are moving from AI as a tool to AI as an agent.</p>
+<p>Here is how that analogy translates to the future of work:</p>
+<h3 id="1-the-in-the-suit-era-ai-as-an-exoskeleton">1. The "In-the-Suit" Era: AI as an Exoskeleton</h3>
+<p>In this phase, the human is the pilot. You aren't "remote"; you are using AI to augment your own physical or cognitive limits.</p>
+<p>The Impact: Increased individual "torque." A single developer, designer, or auditor can do the work of a small team because the "suit" (AI) handles the heavy lifting, data processing, and rote movements.</p>
+<p>The Key: You still bear the risk and provide the intuition. If the "suit" fails, you are the one on the ground.</p>
+<h3 id="2-the-iron-legion-era-ai-as-autonomous-agents">2. The "Iron Legion" Era: AI as Autonomous Agents</h3>
+<p>This is the "remote command" stage. Instead of doing the work, you are the Commander. You deploy "suits" (specialized AI agents) to handle specific tasks—one for research, one for drafting, one for testing.</p>
+<p>The Impact: Shift from Execution to Orchestration. Your value isn't in how well you "fly" the suit, but in how well you coordinate the fleet.</p>
+<p>The Risk: Just like Tony's remote suits, this introduces "latency" in quality control and the risk of "signal interference" (hallucinations or misaligned goals).</p>
+<h3 id="3-the-human-element-the-moral-center">3. The "Human Element" (The Moral Center)</h3>
+<p>The biggest impact on work will be the re-valuation of intuition. As AI becomes better at "remote" execution (the calculations), the "pilot in the suit" becomes more important for the things AI can't simulate:</p>
+<p>Accountability: AI can generate a solution, but a human must own the consequences.</p>
+<p>Edge Cases: In a "battle" (a complex, unprecedented business or technical crisis), the algorithm might lack the "gut feeling" to pivot.</p>
+<p>Empathy: Human-to-human leadership remains the one thing you can't command remotely through a drone.</p>
+<p><strong>The "Ultron" Warning</strong>:
+Tony Stark’s biggest mistake was trying to "put a suit of armor around the world" without enough human oversight. In a professional context, over-reliance on automated "remote" AI can lead to Technical Debt and a loss of specialized knowledge. If no one knows how to fly the suit manually, you’re in trouble when the signal goes down.</p>
+<hr />
+<p>P.S.: Tony Stark risks his life to be the man in the suit despite having the most advanced AI on the planet. Hands-on engineering is often zero-risk and high-return (higher return when AI is skillfully used).</p>
+
+</section>
+
+    </main>
+    <footer class="cards">
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+        <span>Karthik Devan (@kdqed)</span>
+      </a>
+      <div>
+        <h3>Services</h3>
+        <a href="https://github.com/kdqed">Fractional CTO/Engineering</a>
+        <a href="/ai-automations/">AI Automations</a>
+        <a href="/technical-writing/">Technical Writing</a>
+        <a href="/cybersecurity/">Cybersecurity</a>
+        <a href="/data-analysis/">Data Analysis</a>
+        <a href="/seo/">SEO/AEO/GEO</a>
+        <a href="/game-design/">Game Design</a>
+        <a href="/branding/">Branding</a>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <a href="mailto:krtdvn@gmail.com">Email: krtdvn@gmail.com</a>
+        <a href="https://github.com/kdqed">GitHub</a>
+        <a href="https://www.producthunt.com/@kdqed">ProductHunt</a>
+        <a href="https://linkedin.com/in/kdqed">LinkedIn</a>
+        <a href="/feed.xml">Feed</a>
+        <a href="https://mapscrollerdiaries.substack.com">Travel Blog</a>
+        <a href="https://instagram.com/kdqed">Instagram</a>
+        <a href="https://x.com/kdqed">X</a>
+      </div>
+    </footer>
+  </body>
+</html>

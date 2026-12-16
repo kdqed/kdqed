@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    
+    
+    <title>Setup Flutter &amp; Android SDK Without Android Studio On Linux</title>
+    <meta property="og:title" content="Setup Flutter &amp; Android SDK Without Android Studio On Linux | Karthik Devan (kdqed)">
+    <meta name="twitter:title" content="Setup Flutter &amp; Android SDK Without Android Studio On Linux | Karthik Devan (kdqed)">
+    
+
+    
+    <meta name="description" content="Step-by-step instructions">
+    <meta property="og:description" content="Step-by-step instructions">
+    <meta name="twitter:description" content="Step-by-step instructions">
+    
+    
+    
+    <link rel="canonical" href="https://kdqed.com/blog/flutter-without-android-studio-linux/">
+    <meta property="og:url" content="https://kdqed.com/blog/flutter-without-android-studio-linux/">
+      
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#222428">
+
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Karthik Devan (@kdqed) - Solo Agency">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    
+    <meta property="og:image" content="https://kdqed.com/assets/covers/confused-android.webp">
+    <meta property="twitter:image" content="https://kdqed.com/assets/covers/confused-android.webp">
+    
+    
+    <meta name="twitter:card" content="summary_large_image">
+      
+    <style>
+      /* 1. Layout */
+      @font-face {
+        font-family: "Open Mono";
+        font-display: swap;
+        src: url("/assets/brand/OpenMono-Regular.ttf");
+        font-weight: 100 1000;
+        font-stretch: 75% 200%;
+      }
+      
+      :root {
+        --base-size: clamp(16px, 1.5vw, 32px);
+        font-size: var(--base-size);
+        
+        --bg1: #f2f4f8;
+        --bg1t: #f2f4f8f8;
+        --bg1t2: #f2f4f880;
+        --bg2: #e2e4e8;
+        --fg1: #40484c;
+        --fg2: #2b3033;
+        --t1: #00a0c0;
+        --t2: #007890;
+
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        :root {  
+          --bg1: #222428;
+          --bg1t: #222428f8;
+          --bg1t2: #222428a0;
+          --bg2: #33363c;
+          --fg1: #929da2;
+          --fg2: #d9dddf;
+          --t1: #007890;
+          --t2: #00a0c0;
+        }
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        font-family: "Open Mono", sans-serif;
+        line-height: 250%;
+        letter-spacing: 0.02rem;
+        font-variant-emoji: text;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-size: var(--base-size);
+        background: var(--bg1);
+        color: var(--fg1);
+      }
+
+      header {
+        padding: 1rem;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 1.5rem;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        background: linear-gradient(to bottom, var(--bg1t), transparent);
+        color: var(--fg2);
+      }
+      
+      header::after {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6rem;
+        z-index: -1;
+        content: "";
+        -webkit-mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        mask-image: linear-gradient(to bottom, var(--bg1), transparent);
+        backdrop-filter: blur(64px);
+      }
+
+      header nav {
+        display: flex;
+        align-self: stretch;
+        align-items: center;
+        justify-content: end;
+        gap: 1.5rem;
+      }
+
+      header a {
+        display: inline-flex;
+        align-self: stretch;
+        align-items: center;
+        color: inherit;
+      }
+
+      header nav a {
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+      }
+
+      header .logo-link svg {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      footer {
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      footer .logo-link {
+        font-size: 1.25rem;
+        text-decoration: none;
+        color: var(--t2);
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        align-self: start;
+        margin-top: 1rem;
+      }
+
+      footer .logo-link svg {
+        width: 5rem;
+        height: 5rem;
+      }
+
+      footer span {
+        line-height: 150%;
+      }
+
+      footer h3 {
+        color: var(--fg2);
+        font-size: 1.1;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      footer>div {
+        display: inline-grid;
+        gap: 0.25rem;
+        align-content: start;
+        padding: 0 0.5rem;
+      }
+
+      footer div>a {
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      /*@media (orientation: portrait) {
+        header {
+          grid-template-columns: auto auto;
+        }
+      
+        header nav {
+          grid-area: 2 / 1 / 3 / 3;
+          padding-right: 1rem;
+        }
+      }*/
+
+
+      /* Default Styles For Tags */
+      a {
+        color: inherit;
+      }
+      
+      section {
+        display: grid;
+        padding: 2rem max(1rem, calc((100vw - 133vh)/2));
+      }
+
+      section:first-child {
+        padding-top: 33vh;
+        position: relative;
+      }
+
+      section.blog-content {
+        padding: 2rem max(1rem, calc((100vw - 110vh)/2));
+      }
+      
+      body.home section:first-child {
+        padding-top: 20vh;
+      }
+
+      hgroup {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        text-align: center;
+      }
+
+      hgroup p {
+        text-wrap: balance;
+      }
+
+      hgroup .p-flex {
+        justify-content: center;
+      }
+
+      body.home hgroup {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        line-height: 200%;
+        text-wrap: balance;
+        width: 100%;
+        color: var(--fg2);
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        color: var(--t2);
+        text-wrap: balance;
+        width: 100%;
+        font-weight: 700;
+      }
+
+      p {
+        width: 100%;
+      }
+
+      @media (orientation: portrait) {
+        hgroup {
+          text-align: left;
+          align-items: start;
+        }
+
+        body.home hgroup {
+          align-items: center;
+        }
+
+        hgroup .p-flex {
+          justify-content: start;
+        }
+      }
+      
+      /* Components */
+      .accent {
+        color: var(--t2);
+      }
+      
+      .backdrop {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -20;
+        background-color: var(--bg1);
+        background-size: cover;
+        background-position: 50% 50%;
+      }
+
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        z-index: -19;
+        background: linear-gradient(to bottom, var(--bg1t2), var(--bg1));
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        gap: 0.5rem;
+      }
+
+      .cards h2 {
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        width: 100%;
+        display: inline-grid;
+        grid-template-rows: auto auto 1fr;
+        padding: 0.75rem;
+        text-decoration: none;
+        gap: 0.5rem;
+        position: relative;
+        color: var(--fg1);
+        font-size: 0.9rem;
+        border: 0.05rem solid var(--bg2);
+      }
+
+      .card:hover {
+        border-color: var(--fg2);
+      }
+
+      .card .backdrop {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3;
+        padding: 0.1rem;
+        object-fit: cover;
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        backdrop-filter: blur(16px) brightness(0.4);
+      }
+
+      .card img.main {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      .card .title {
+        color: var(--fg2);
+        font-weight: 700;
+      }
+      
+      .cta {
+        text-decoration: none;
+        background: var(--fg2);
+        color: var(--bg1);
+        display: inline-flex;
+        text-transform: uppercase;
+        padding: 0 1rem;
+        font-size: 0.9rem;
+      }
+
+      p .cta {
+        margin: 1rem 0;
+      }
+
+      .dp {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 0.2rem;
+      }
+
+      body.home .dp {
+        width: 8rem;
+        height: 8rem;
+        border-radius: 20rem;
+        border: 0.3rem solid var(--fg1);
+      }
+
+      .p-flex {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .subtitle {
+        font-size: 1.1rem;
+        text-wrap: balance;
+      }
+
+      /* Blog bits */
+      .blog-content a:not(.cta) {
+        color: var(--t1);
+        text-decoration: underline;
+        text-decoration-thickness: 0.05rem;
+        text-underline-offset: 0.2rem;
+      }
+      
+      .blog-content p {
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+      }
+      
+      .blog-content table {
+        width: 100%;
+        border-collapse: collapse;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content>table th {
+        background: var(--t1);
+        color: var(--bg1);
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content>table td {
+        background: var(--bg2);
+        white-space: wrap;
+        padding: 0 1ch;
+        border: 0.1rem solid var(--bg1);
+        font-family: "Open Mono", monospace;
+      }
+      
+      .blog-content blockquote {
+        background: var(--bg2);
+        padding: 2ch 2ch 2ch 1.5ch;
+        border-left: 0.5ch solid var(--t1);
+        margin-bottom: 4ch;
+      }
+      
+      .blog-content blockquote>p {
+        margin-bottom: 0;
+      }
+      
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+            
+      .blog-content pre {
+        display: block;
+        width: 100%;
+        padding: 1rem;
+        background: var(--bg2);
+        margin-bottom: 1rem;
+      }
+      
+      .blog-content code, .blog-content code * {
+        font-family: "Open Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--fg1);
+      }
+
+      .blog-content ul, .blog-content ol {
+        list-style-position: inside;
+        padding-left: 0ch;
+        margin-bottom: 1rem;
+      }
+    </style>
+
+    
+	  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        
+        "@type": "BlogPosting",
+        
+        "headline": "Setup Flutter &amp; Android SDK Without Android Studio On Linux",
+        "image": [
+          
+          "/assets/covers/confused-android.webp"
+          
+        ],
+        "datePublished": "2025-10-03",
+        "dateModified": "2025-10-03",
+        "author": [{
+          "@type": "Person",
+          "name": "Karthik Devan",
+          "url": "https://kdqed.com"
+        }]
+      }
+    </script>
+		
+		
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="logo" viewBox="0 0 33.866666 33.866666">
+          <path
+            style="fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+            d="m 16.933333,10.583334 v 12.699998 l -10.9985226,-6.35 V 4.2333335 L 27.931854,16.933332 v 6.35 l -5.49926,-3.175 -16.4977836,9.525001 V 16.933332 Z"
+            id="path6" 
+          />
+          <circle
+            style="fill:currentColor;fill-opacity:1;stroke:none;stroke-width:1.75;stroke-linecap:butt;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1"
+            id="path9"
+            cx="13.074368"
+            cy="16.933332"
+            r="1.3229166" 
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+      </a>
+      <nav>
+        <a href="/#services">Services</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+      <a href="mailto:krtdvn@gmail.com" class="cta">Contact</a>
+    </header>
+    <main>
+      
+<section>
+  
+  <div class="backdrop" style="background-image: url(/assets/covers/confused-android.webp)"></div>
+  
+  <hgroup>
+    <h1 class="title">
+      Setup Flutter &amp; Android SDK Without Android Studio On Linux
+    </h1>
+    <p class="subtitle">Step-by-step instructions</p>
+    <p class="p-flex center">
+      <img src="/assets/brand/dp2.png" class="dp" alt="Karthik Devan"/>
+      <strong>Karthik Devan</strong>
+      <span>/</span>
+      <strong>03 Oct 2025</strong>
+    </p>
+  </hgroup>
+</section>
+<section class="blog-content">
+  <p>Android Studio is such a resource hog! Plus, I'm not a fan of IDEs, I like a minimal editor (check out <a rel="external" href="https://lite-xl.com/">Lite XL</a>) and prefer to use the command line as much as I can. Setting up Android SDK and Flutter without Android Studio has always been a pain and not much documentation is provided by Google in this regard. So I'm documenting the latest process I followed in this blog.</p>
+<p>I'm currently on a Debian 13 system, and I typically use Flutter to make Android apps. I don't run emulators, I rather test the app as a Linux dekstop app, and finally build for the Android platform. This makes the whole process resource efficient, and increases my iteration speed. So the instructions below will have you set up for building Linux and Android apps with Flutter.</p>
+<blockquote>
+<p><strong>NOTE:</strong> This works as of October 2025</p>
+</blockquote>
+<h2 id="1-for-linux-desktop">1. For Linux Desktop</h2>
+<h3 id="1-1-install-basic-dependencies">1.1. Install Basic Dependencies</h3>
+<p>Get the dependecies from the <a rel="external" href="https://docs.flutter.dev/install/manual">Flutter docs</a> and install them</p>
+<pre><code data-lang="bash">$ sudo apt install curl git unzip xz-utils zip libglu1-mesa
+$ sudo apt install clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
+</code></pre>
+<h3 id="1-2-install-mesa-utils-ensure-glxinfo-and-glxgears-are-working">1.2. Install Mesa Utils, Ensure <code>glxinfo</code> And <code>glxgears</code> Are Working</h3>
+<p>Necessary if you're using a barebones window manager like i3 or Openbox (like I do).</p>
+<pre><code data-lang="bash">$ sudo apt install mesa-utils
+
+$ glxinfo -B
+name of display: :0
+display: :0  screen: 0
+direct rendering: Yes
+Extended renderer info (GLX_MESA_query_renderer):
+    Vendor: Intel (0x8086)
+    Device: Mesa Intel(R) HD Graphics 4400 (HSW GT2) (0xa16)
+
+$ glxgears
+// should show a window with 3 rotating gears in red, green, and blue colors.
+</code></pre>
+<h2 id="2-install-flutter-sdk">2. Install Flutter SDK</h2>
+<p>Check the latest version on the Flutter site and run the following to install Flutter:</p>
+<pre><code data-lang="bash">$ export LATEST_FLUTTER_VERSION=3.35.5-stable
+$ wget &quot;https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${LATEST_FLUTTER_VERSION}.tar.xz&quot;
+$ tar -xvf &quot;flutter_linux_${LATEST_FLUTTER_VERSION}.tar.xz&quot;
+$ mv flutter ~/.flutter-sdk
+$ echo &#39;export PATH=$HOME/.flutter-sdk/bin:$PATH&#39; &gt;&gt; ~/.bashrc
+$ source ~/.bashrc
+$ rm &quot;flutter_linux_${LATEST_FLUTTER_VERSION}.tar.xz&quot;
+</code></pre>
+<p>Ensure it's installed and added to PATH:</p>
+<pre><code data-lang="bash">$ flutter doctor -v
+[✓] Flutter (Channel stable, 3.35.5, on Debian GNU/Linux 13 (trixie) 6.12.48+deb13-amd64, locale en_IN) [48ms]
+    • Flutter version 3.35.5 on channel stable at /home/kd/.flutter-sdk
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision ac4e799d23 (6 days ago), 2025-09-26 12:05:09 -0700
+    • Engine revision d3d45dcf25
+    • Dart version 3.9.2
+    • DevTools version 2.48.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-lldb-debugging
+...
+[✓] Linux toolchain - develop for Linux desktop [1,035ms]
+    • Debian clang version 19.1.7 (3+b1)
+    • cmake version 3.31.6
+    • ninja version 1.13.0.git.kitware.jobserver-pipe-1
+    • pkg-config version 1.8.1
+    • OpenGL core renderer: Mesa Intel(R) HD Graphics 4400 (HSW GT2) (X11)
+    • OpenGL core version: 4.6 (Core Profile) Mesa 25.0.7-2 (X11)
+    • OpenGL core shading language version: 4.60 (X11)
+    • OpenGL ES renderer: Mesa Intel(R) HD Graphics 4400 (HSW GT2) (X11)
+    • OpenGL ES version: OpenGL ES 3.2 Mesa 25.0.7-2 (X11)
+    • OpenGL ES shading language version: OpenGL ES GLSL ES 3.20 (X11)
+    • GL_EXT_framebuffer_blit: yes (X11)
+    • GL_EXT_texture_format_BGRA8888: yes (X11)
+</code></pre>
+<h2 id="3-test-linux-app">3. Test Linux App</h2>
+<p>Run the example app on Linux and make sure you see it running:</p>
+<pre><code data-lang="bash">$ flutter create linux_test_app
+$ cd linux_test_app
+$ flutter run
+// Sample App Runs
+
+$ cd ..
+$ rm -rf linux_test_app
+</code></pre>
+<h2 id="4-download-and-setup-android-sdk">4. Download And Setup Android SDK</h2>
+<h3 id="4-1-install-java-dependencies">4.1. Install Java Dependencies</h3>
+<pre><code data-lang="bash">$ sudo apt install openjdk-17-jdk openjdk-17-jre
+</code></pre>
+<h3 id="4-2-download-and-setup-android-sdk-command-line-tools">4.2. Download And Setup Android SDK Command Line Tools</h3>
+<p>Replace XXXXXXXX with the identifier from the Studio webpage's Command Line Tools section: <a rel="external" href="https://developer.android.com/studio#command-tools">https://developer.android.com/studio#command-tools</a></p>
+<pre><code data-lang="bash">$ wget https://dl.google.com/android/repository/commandlinetools-linux-XXXXXXXX_latest.zip
+$ unzip commandlinetools-linux-XXXXXXXX_latest.zip -d ~/.android-sdk
+$ rm commandlinetools-linux-XXXXXXXX_latest.zip
+</code></pre>
+<p>It's necessary to move some things around:</p>
+<pre><code data-lang="bash">$ cd ~/.android-sdk
+$ mv cmdline-tools latest
+$ mkdir cmdline-tools
+$ mv latest cmdline-tools/ 
+</code></pre>
+<p>Add some variables to <code>~/.bashrc</code></p>
+<pre><code data-lang="bash">$ echo &#39;export ANDROID_HOME=$HOME/.android-sdk&#39; &gt;&gt; ~/.bashrc
+$ echo &#39;export ANDROID_USER_HOME=$HOME/.android&#39; &gt;&gt; ~/.bashrc
+$ echo &#39;export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH&#39; &gt;&gt; ~/.bashrc
+$ source ~/.bashrc
+</code></pre>
+<h3 id="4-3-install-setup-build-tools">4.3. Install &amp; Setup Build Tools</h3>
+<p>Get latest required version from <a rel="external" href="https://docs.flutter.dev/platform-integration/android/setup">https://docs.flutter.dev/platform-integration/android/setup</a>. Then get the exact version code using <code>sdkmanager</code>:</p>
+<pre><code data-lang="bash">$ sdkmanager --list | grep &#39;build-tools.*36&#39;
+build-tools;36.0.0      | 36.0.0      | Android SDK Build-Tools 36                                            
+build-tools;36.0.0-rc1  | 36.0.0 rc1  | Android SDK Build-Tools 36-rc1                                        
+build-tools;36.0.0-rc3  | 36.0.0 rc3  | Android SDK Build-Tools 36-rc3                                        
+build-tools;36.0.0-rc4  | 36.0.0 rc4  | Android SDK Build-Tools 36-rc4                                        
+build-tools;36.0.0-rc5  | 36.0.0 rc5  | Android SDK Build-Tools 36-rc5                                        
+build-tools;36.1.0      | 36.1.0      | Android SDK Build-Tools 36.1                                          
+build-tools;36.1.0-rc1  | 36.1.0 rc1  | Android SDK Build-Tools 36.1-rc1 
+</code></pre>
+<p>I'd say install the latest version that is not an <code>rc</code>.</p>
+<pre><code data-lang="bash">$ sdkmanager --install &#39;build-tools;36.1.0&#39;
+$ echo &#39;export PATH=$ANDROID_HOME/build-tools/36.1.0:$PATH&#39; &gt;&gt; ~/.bashrc
+$ source ~/.bashrc
+</code></pre>
+<h3 id="4-4-install-setup-platform-tools">4.4. Install &amp; Setup Platform Tools</h3>
+<pre><code data-lang="bash">$ sdkmanager --install platform-tools
+$ echo &#39;export PATH=$ANDROID_HOME/platform-tools:$PATH&#39; &gt;&gt; ~/.bashrc
+$ source ~/.bashrc
+</code></pre>
+<h3 id="4-5-install-a-platform">4.5. Install A Platform</h3>
+<p>Get latest recommended version from <a rel="external" href="https://docs.flutter.dev/platform-integration/android/setup">https://docs.flutter.dev/platform-integration/android/setup</a></p>
+<pre><code data-lang="bash">$ sdkmanager --install &#39;platforms;android-36&#39;
+</code></pre>
+<h3 id="4-6-accept-licenses">4.6. Accept Licenses</h3>
+<pre><code data-lang="bash">$ flutter doctor --android-licenses
+</code></pre>
+<h3 id="4-7-run-flutter-doctor">4.7. Run Flutter Doctor</h3>
+<pre><code data-lang="bash">$ flutter doctor -v
+...
+[✓] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [3.1s]
+    • Android SDK at /home/kd/.android-sdk
+    • Emulator version unknown
+    • Platform android-36, build-tools 36.1.0
+    • ANDROID_HOME = /home/kd/.android-sdk
+    • Java binary at: /usr/bin/java
+      This JDK was found in the system PATH.
+      To manually set the JDK path, use: `flutter config --jdk-dir=&quot;path/to/jdk&quot;`.
+    • Java version OpenJDK Runtime Environment (build 17.0.17-ea+8-Debian-1)
+    • All Android licenses accepted.
+...
+</code></pre>
+<h3 id="4-8-some-gradle-shenanigans">4.8. Some Gradle Shenanigans</h3>
+<p>The first <code>flutter run</code> after connecting an Android device will take almost 30 minutes; for downloading Gradle and other Java stuff. To see what's happening, run it in verbose mode:</p>
+<pre><code data-lang="bash">flutter run -v
+</code></pre>
+<h2 id="5-conclusion">5. Conclusion</h2>
+<p>Hopefully everything worked as expected! I will try to keep updating this guide everytime I have to setup afresh.</p>
+
+</section>
+
+    </main>
+    <footer class="cards">
+      <a href="/" class="logo-link">
+        <svg viewBox="0 0 33.866666 33.866666" role="img" aria-label="Karthik Devan Logo">
+          <use href="#logo"></use>
+        </svg>
+        <span>Karthik Devan (@kdqed)</span>
+      </a>
+      <div>
+        <h3>Services</h3>
+        <a href="https://github.com/kdqed">Fractional CTO/Engineering</a>
+        <a href="/ai-automations/">AI Automations</a>
+        <a href="/technical-writing/">Technical Writing</a>
+        <a href="/cybersecurity/">Cybersecurity</a>
+        <a href="/data-analysis/">Data Analysis</a>
+        <a href="/seo/">SEO/AEO/GEO</a>
+        <a href="/game-design/">Game Design</a>
+        <a href="/branding/">Branding</a>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <a href="mailto:krtdvn@gmail.com">Email: krtdvn@gmail.com</a>
+        <a href="https://github.com/kdqed">GitHub</a>
+        <a href="https://www.producthunt.com/@kdqed">ProductHunt</a>
+        <a href="https://linkedin.com/in/kdqed">LinkedIn</a>
+        <a href="/feed.xml">Feed</a>
+        <a href="https://mapscrollerdiaries.substack.com">Travel Blog</a>
+        <a href="https://instagram.com/kdqed">Instagram</a>
+        <a href="https://x.com/kdqed">X</a>
+      </div>
+    </footer>
+  </body>
+</html>
