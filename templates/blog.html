@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section>
+  <div class="backdrop" style="background-image: url(/assets/covers/default.png)"></div>
+  <hgroup>
+    <h1 class="title">
+      {{ section.title }}
+    </h1>
+    <p class="subtitle">{{section.description}}</p>
+  </hgroup>
+</section>
+<section class="cards">
+  {% for page in section.pages %}
+  <a href="{{ page.permalink | safe }}" class="card">
+    {% if page.extra.cover_image %}
+    <img src="/assets/covers/{{page.extra.cover_image}}" alt="Cover Image For blog" class="main"/>
+    <img src="/assets/covers/{{page.extra.cover_image}}" alt="Cover Image For blog" class="backdrop"/>
+    {% else %}
+    <img src="/assets/covers/default.png" alt="Cover Image For blog" class="main"/>
+    <img src="/assets/covers/default.png" alt="Cover Image For blog" class="backdrop"/>
+    {% endif %}
+    <b class="title">{{ page.title }}</b>
+    <div>
+      <em>{{page.date | date(format="%d %b %Y") }}</em>
+      <b class="action">Read ›</b>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+
+<style>
+  a.blog-link {
+    text-decoration: none;
+    display: block;
+    margin: 0.5rem 0;
+  }
+</style>
+{% endblock content %}

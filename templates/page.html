@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section>
+    {% if page.extra.cover_image %}
+    <div class="backdrop" style="background-image: url(/assets/covers/{{page.extra.cover_image}})"></div>
+    {% else %}
+    <div class="backdrop" style="background-image: url(/assets/covers/default.png)"></div>
+    {% endif %}
+    <hgroup>
+    <h1 class="title">
+      {{ page.title }}
+    </h1>
+    <p class="subtitle">{{page.description}}</p>
+  </hgroup>
+</section>
+<section class="blog-content">
+  {{ page.content | safe }}
+</section>
+{% endblock content %}
